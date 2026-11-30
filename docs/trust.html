@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust and security: A11y Audit</title>
+<meta name="description" content="What A11y Audit stores, what it sends, and how it handles sign-in sessions, screenshots, AI Insights and client data.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">A11y Audit</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="./#how">How it works</a></li>
+        <li><a href="./#features">Features</a></li>
+        <li><a href="trust.html" aria-current="page">Trust and security</a></li>
+        <li><a href="./#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Trust and security</h1>
+      <p class="lead">An accessibility audit sees a client's application from the inside. This page says what A11y Audit keeps, what it sends, and what it never does. Each statement describes how the extension works today.</p>
+      <ul class="proof">
+        <li><strong>Local</strong> Your pages, screenshots and results stay on your computer. A11y Audit sends nothing to its author.</li>
+        <li><strong>Keychain</strong> Your sign-in session is kept in VS Code's secret storage and is never written to a file or a log.</li>
+        <li><strong>Opt-in AI</strong> AI Insights run only when you start them and confirm. Only redacted findings go to the provider you chose, never screenshots.</li>
+        <li><strong>Read-only journey</strong> The keyboard journey blocks requests that could change data and never presses controls such as delete, pay or sign out.</li>
+        <li><strong>Private reports</strong> Report security problems privately, through the Security tab of the docs repository.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="stored-h">
+    <div class="wrap">
+      <h2 id="stored-h">What is stored, and where</h2>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="stored-h">
+        <table>
+          <thead><tr><th scope="col">Data</th><th scope="col">Where</th><th scope="col">Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Audit results, page HTML snippets, URLs</td><td><code>.a11y/results/</code> in your open folder</td><td>A11y Audit writes a <code>.gitignore</code> containing <code>*</code> into <code>.a11y/</code>, so none of it is committed by accident.</td></tr>
+            <tr><td>Screenshots</td><td><code>.a11y/evidence/</code> and <code>.a11y/focus/</code></td><td>Only taken when the config asks for deeper checks. Form fields are masked in every saved screenshot.</td></tr>
+            <tr><td>Reports, VPAT, remediation plan</td><td><code>.a11y/reports/</code></td><td>Written only when you export.</td></tr>
+            <tr><td>Checklist answers and sign-off</td><td><code>a11y-evaluation.json</code> in the folder</td><td>Your ratings and evidence notes; safe to commit.</td></tr>
+            <tr><td>Page list and settings</td><td><code>a11y.config.json</code> in the folder</td><td>Lives in your repository, like any other project file.</td></tr>
+            <tr><td>Sign-in session, AI API keys</td><td>VS Code secret storage (OS keychain)</td><td>See below.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sent-h">
+    <div class="wrap">
+      <h2 id="sent-h">What is sent, and to whom</h2>
+      <ul>
+        <li><strong>To the pages you list:</strong> Chrome loads them, as a browser does. Nothing else reaches them unless you script interaction steps.</li>
+        <li><strong>To an AI provider, only when you run AI Insights and confirm the estimate:</strong> redacted findings, see below.</li>
+        <li><strong>To the author of A11y Audit:</strong> nothing. The extension has no telemetry and no analytics.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="sso-h">
+    <div class="wrap">
+      <h2 id="sso-h">Sign-in sessions (SSO)</h2>
+      <ul>
+        <li>You log in yourself, in a visible Chrome window, MFA included. A11y Audit never sees or stores your password.</li>
+        <li>The session (cookies and storage) is a credential. It is kept in VS Code SecretStorage, encrypted with the OS keychain (macOS Keychain, Windows Credential Manager, Linux libsecret), one entry per app.</li>
+        <li>It is never written to a file, the workspace, a result, a report or a log. The extension's end-to-end test checks VS Code's logs for session content on every run.</li>
+        <li><strong>A11y: Clear Session</strong> deletes every saved session. Run it when the audit is finished.</li>
+        <li>On Linux without a keyring, VS Code falls back to weaker storage and warns you. Install a keyring before you log in to a client's app.</li>
+        <li>Ask the client for a dedicated test account, ideally on staging, with the lowest privileges that still reach every page.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="shots-h">
+    <div class="wrap">
+      <h2 id="shots-h">Screenshots</h2>
+      <ul>
+        <li>Screenshots are taken only with deeper checks on (an <code>"audit"</code> block in the config, or the focus walk).</li>
+        <li>Inputs, text areas, selects and editable areas are masked in every saved screenshot, so typed values do not appear.</li>
+        <li>They stay in the git-ignored <code>.a11y/</code> folder. They leave your computer only if you send them, for example in a shareable report, which embeds them in one file and warns you before it is written.</li>
+        <li>Screenshots are never sent to an AI provider.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="ai-h">
+    <div class="wrap">
+      <h2 id="ai-h">AI Insights</h2>
+      <ul>
+        <li>Off until you run <strong>Generate AI Insights</strong> and confirm the token and cost estimate.</li>
+        <li>You choose the provider: Anthropic or OpenAI with your own key, or GitHub Copilot under your Copilot plan. Keys are kept in VS Code secret storage and sent only to the provider's fixed endpoint.</li>
+        <li><strong>Sent, after redaction:</strong> the base URL and page paths, and for each finding its rule, WCAG criteria, summary, selectors, an HTML snippet of up to 1,500 characters and the measured facts.</li>
+        <li><strong>Always removed:</strong> values typed into fields, API keys, tokens, cookies, session IDs, passwords and your <code>A11Y_*</code> values. With privacy mode, on by default, also query strings, internal host names, email addresses and phone numbers.</li>
+        <li><strong>Never sent:</strong> screenshots, your checklist answers, your VPAT.</li>
+        <li>AI Insights are advisory. They never change a result, a severity or a rating. Page text is passed to the model as untrusted data.</li>
+        <li>Redaction is pattern-based and catches the common forms, not every possible secret. If client data must not leave your computer, do not use AI Insights for that client.</li>
+      </ul>
+      <p><a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/ai-insights.md#what-is-sent-and-what-never-is">The full list of what is sent and removed</a></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kbd-h">
+    <div class="wrap">
+      <h2 id="kbd-h">What the audit does on a page</h2>
+      <ul>
+        <li>By default it only loads the pages you list and reads them. It clicks, types or submits nothing.</li>
+        <li>Interaction steps that you write run exactly as written, only on the app's own origin. Steps may read only <code>A11Y_*</code> environment variables (for a test password, say), and the first time a config types such values into a site, A11y Audit asks you to confirm that site.</li>
+        <li>The optional keyboard journey presses Enter and Space on custom controls. While it runs, every request that is not GET, HEAD or OPTIONS is blocked, and so is navigation to other sites. It never activates controls named like delete, remove, send, submit, pay, buy, save, sign out or unsubscribe, links to logout or delete URLs, or anything you list in <code>noActivate</code>. Blocked requests are listed in the results.</li>
+        <li>It is still the logged-in user's session. Prefer a staging app and a test account, and turn the journey off for pages where you are unsure.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="client-h">
+    <div class="wrap">
+      <h2 id="client-h">Client URLs and configuration</h2>
+      <ul>
+        <li>Client URLs live in <code>a11y.config.json</code> and the results in your folder. A11y Audit has no server, account or cloud storage that could hold them.</li>
+        <li>The config runs only in workspaces you trust in VS Code, because it opens URLs and can read <code>A11Y_*</code> environment variables.</li>
+        <li><strong>Copy Diagnostics</strong>, for bug reports, replaces URLs, host names and paths with placeholders. Read it before you paste it into an issue.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="report-h">
+    <div class="wrap">
+      <h2 id="report-h">Reporting a security problem</h2>
+      <p>Do not open a public issue. Open the <a href="https://github.com/nikodinovicf/a11y-audit-docs/security">Security tab of the a11y-audit-docs repository</a> and choose <strong>Report a vulnerability</strong>. You get an answer within 7 days. Once a fix is released, the advisory is published and the reporter is credited, unless they prefer otherwise. Use test data only; never include real credentials, sessions or client screenshots. Details: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+      <p class="small">Only the latest release gets security fixes.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="./">Home</a></li>
+      <li><a href="https://github.com/nikodinovicf/a11y-audit-docs">Documentation</a></li>
+      <li><a href="https://github.com/nikodinovicf/a11y-audit-docs/issues">Feedback</a></li>
+      <li><a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/LICENSE">License (BUSL-1.1)</a></li>
+    </ul>
+    <p>VPAT® is a registered service mark of the Information Technology Industry Council (ITI).</p>
+  </div>
+</footer>
+</body>
+</html>

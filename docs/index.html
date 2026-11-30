@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A11y Audit: accessibility audits you can defend</title>
+<meta name="description" content="A11y Audit is a VS Code extension that audits live pages, including pages behind SSO, against WCAG 2.2 A/AA. It reports a failure only when it is certain and turns confirmed findings into a VPAT 2.5 report.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">A11y Audit</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="trust.html">Trust and security</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Accessibility audits you can defend.</h1>
+      <p class="lead">A11y Audit turns live-page accessibility testing into a defensible, evidence-based audit deliverable. It checks your pages and apps, including those behind single sign-on, against WCAG&nbsp;2.2 A/AA from inside VS Code. It reports a failure only when it is certain, gives everything else to a person to check, and builds the VPAT from the findings a person confirmed.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
+        <a class="btn secondary" href="#how">See how it works</a>
+      </div>
+      <p class="small">Free for individuals and organizations with up to 5 employees. Runs locally, in your own Google Chrome.</p>
+      <figure>
+        <picture><source srcset="images/report-summary-dark.png" media="(prefers-color-scheme: dark)"><img src="images/report-summary-light.png" width="2200" height="1800" alt="The A11y Audit HTML report: an executive summary with counts of verified failures and checks for a person, and a WCAG risk table by criterion."></picture>
+        <figcaption>The HTML report: verified failures and checks for a person, kept apart, per WCAG criterion.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="proof-h">
+    <div class="wrap">
+      <h2 id="proof-h">Accuracy you can check</h2>
+      <ul class="proof">
+        <li><strong>0 false positives</strong> on the 1,211 W3C ACT Rules test cases</li>
+        <li><strong>735 of 735</strong> reported failures correct on 67 real pages of 44 public sites, each reviewed by hand</li>
+        <li><strong>18 of 55</strong> WCAG 2.2 A/AA criteria can get a verified failure; facts for a person on 31 more</li>
+      </ul>
+      <p class="small">Method, rule list and every decision: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/ACCURACY.md">the accuracy record</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="who-h">
+    <div class="wrap">
+      <h2 id="who-h">Built for people who sign the report</h2>
+      <div class="grid">
+        <div class="card"><h3>Accessibility auditors and agencies</h3><p>Audit a client's pages, confirm each failure, and deliver a report and a VPAT that hold up when the client's developers check them.</p></div>
+        <div class="card"><h3>QA teams</h3><p>Audit internal apps behind Okta, Microsoft Entra ID or Google sign-in, then compare runs to see what was fixed and what is new.</p></div>
+        <div class="card"><h3>Enterprise compliance teams</h3><p>Prepare an Accessibility Conformance Report with evidence for each criterion and a person's sign-off on every rating.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="value-h">
+    <div class="wrap">
+      <h2 id="value-h">Why A11y Audit</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Audit live apps, including SSO</h3>
+          <p>Sign in once yourself, MFA included. Every page in your list is audited with that session. If the session expires, the audit stops instead of auditing a sign-in page.</p>
+        </div>
+        <div class="card">
+          <h3>Facts kept apart from judgment</h3>
+          <p>A result is a failure only when the evidence is certain. Everything else is marked for a person, with the steps to check it. There is no automated "pass": only a person can rate a criterion Supports.</p>
+        </div>
+        <div class="card">
+          <h3>A deliverable, not a list of warnings</h3>
+          <p>Confirm findings in the checklist, with your name and date. Export a VPAT&nbsp;2.5 report, an HTML report, a remediation plan and a CSV for Jira.</p>
+        </div>
+      </div>
+      <div class="kinds">
+        <div class="card"><span class="tag fail">Verified failure</span><p>Certain from the evidence, on a rule with a published accuracy record.</p></div>
+        <div class="card"><span class="tag review">Needs a person</span><p>Facts the tool measured, and the question only a person can answer.</p></div>
+        <div class="card"><span class="tag person">Sign-off</span><p>Your rating per criterion, with evidence, in the checklist and the VPAT.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps">
+        <li><strong>Choose the pages.</strong> Audit a single URL with no setup, or let Discover Pages fill the list from the sitemap. For an app behind a login, sign in once in Chrome.</li>
+        <li><strong>Run the audit.</strong> axe-core plus keyboard, focus, accessibility-tree, live-region and component checks run in your own Chrome. Results appear in VS Code, grouped by page and WCAG criterion.</li>
+        <li><strong>Confirm and export.</strong> Review the findings in the checklist for WCAG&nbsp;2.2, Section&nbsp;508 and EN&nbsp;301&nbsp;549, then export the VPAT and the report.</li>
+      </ol>
+      <figure>
+        <img src="images/checklist.png" width="1000" height="900" alt="The A11y Audit checklist in VS Code: WCAG criteria with test steps, suggestions from the audit, and a rating and evidence field for each.">
+        <figcaption>The checklist: suggestions from the audit, your rating and evidence.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" class="alt" aria-labelledby="features-h">
+    <div class="wrap">
+      <h2 id="features-h">Features</h2>
+      <div class="grid">
+        <div class="card"><h3>Pages behind SSO</h3><p>Okta, Microsoft Entra ID, Google, Auth0, OneLogin, Ping and your own identity provider. The session is kept in VS Code's secret storage.</p></div>
+        <div class="card"><h3>Keyboard and focus</h3><p>Tab order, keyboard traps, Enter and Space on custom controls, arrow keys in widgets, and focus visibility measured pixel by pixel.</p></div>
+        <div class="card"><h3>Screen-reader evidence</h3><p>The roles, names and states Chrome gives assistive technology, plus live regions, status messages and component behaviour.</p></div>
+        <div class="card"><h3>Checklist with sign-off</h3><p>WCAG&nbsp;2.2, Section&nbsp;508 and EN&nbsp;301&nbsp;549, with test steps per criterion. It never suggests "Supports".</p></div>
+        <div class="card"><h3>VPAT&nbsp;2.5 and reports</h3><p>VPAT&nbsp;2.5Rev (INT) as HTML and JSON, an HTML report, a remediation plan and a CSV for Jira.</p></div>
+        <div class="card"><h3>Run comparison</h3><p>Fixed, new and unchanged failures between two runs, and a remediation tracker for the next audit.</p></div>
+      </div>
+      <p class="small">Optional AI Insights explain findings with your own Anthropic or OpenAI key, or GitHub Copilot. They are advisory: they never change a result.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="not-h">
+    <div class="wrap">
+      <h2 id="not-h">What it is, and what it is not</h2>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="not-h">
+        <table>
+          <thead><tr><th scope="col">A11y Audit is</th><th scope="col">A11y Audit is not</th></tr></thead>
+          <tbody>
+            <tr><td>A tool that speeds up an accessibility audit and the VPAT</td><td>A replacement for an accessibility specialist</td></tr>
+            <tr><td>Evidence for a person's rating of each WCAG criterion</td><td>A certificate of WCAG, ADA or Section&nbsp;508 conformance</td></tr>
+            <tr><td>Automated checks in a real browser, with the keyboard</td><td>A test with screen readers such as NVDA, JAWS or VoiceOver; that stays manual</td></tr>
+            <tr><td>A local tool: pages, screenshots and results stay on your computer</td><td>A cloud service that collects your clients' URLs or content</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="trust-h">
+    <div class="wrap">
+      <h2 id="trust-h">Your clients' data stays with you</h2>
+      <ul>
+        <li>Pages, screenshots and results stay on your computer. The extension has no telemetry.</li>
+        <li>Your sign-in session is kept in VS Code's secret storage, never in a file or a log.</li>
+        <li>AI Insights are off until you run them. Then only redacted findings go to the provider you chose.</li>
+        <li>The keyboard journey blocks requests that could change data and never presses controls such as delete, pay or sign out.</li>
+      </ul>
+      <p><a href="trust.html">Read the trust and security details</a></p>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions</h2>
+      <details><summary>Does it make my site WCAG compliant?</summary><p>No. It finds failures it can prove and shows what a person must check. Conformance needs a manual review, including tests with screen readers.</p></details>
+      <details><summary>Can it audit pages behind Okta, Microsoft Entra ID or another SSO?</summary><p>Yes. You sign in once in a Chrome window, MFA included. The session is reused for every page and kept in VS Code's secret storage. See the <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/sso-setup.md">SSO setup guide</a>.</p></details>
+      <details><summary>Does my data leave my computer?</summary><p>Only to the pages you audit. If you run AI Insights and confirm the estimate, redacted findings go to the AI provider you chose. The extension has no telemetry.</p></details>
+      <details><summary>How is it different from axe DevTools or Lighthouse?</summary><p>It uses axe-core for markup rules and adds keyboard, focus and component checks, audits many pages behind a login, keeps a person's confirmation step, and exports a VPAT. Its accuracy record is public.</p></details>
+      <details><summary>Why are so many results "Needs a person"?</summary><p>Because a failure is reported only when the evidence is certain. A wrong failure in a client's VPAT costs more than a check by a person.</p></details>
+      <details><summary>What do I need?</summary><p>VS Code 1.90 or later and Google Chrome.</p></details>
+      <details><summary>Is it free?</summary><p>Production use is free for individuals and organizations with up to 5 employees. Larger organizations need a commercial license; <a href="https://github.com/nikodinovicf/a11y-audit-docs/issues/new?title=Commercial%20license%20request">request one here</a>. Each version becomes MIT four years after its release.</p></details>
+      <details><summary>Can the audit change data in the app?</summary><p>The audit only loads the pages you list, unless you script interaction steps. The optional keyboard journey blocks every request that is not GET, HEAD or OPTIONS, and never activates controls named like delete, send, pay or sign out. Use a staging app and a test account anyway.</p></details>
+    </div>
+  </section>
+
+  <section class="alt final" aria-labelledby="final-h">
+    <div class="wrap">
+      <h2 id="final-h">Run your first audit in five minutes</h2>
+      <p>Install the extension, run <strong>A11y: Audit a URL</strong>, and see verified failures and checks for a person on your own page.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
+        <a class="btn secondary" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit#quick-start-5-minutes-no-login">Read the quick start</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="trust.html">Trust and security</a></li>
+      <li><a href="https://github.com/nikodinovicf/a11y-audit-docs">Documentation</a></li>
+      <li><a href="https://github.com/nikodinovicf/a11y-audit-docs/issues">Feedback</a></li>
+      <li><a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/SECURITY.md">Report a security problem</a></li>
+      <li><a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/LICENSE">License (BUSL-1.1)</a></li>
+    </ul>
+    <p>VPAT® is a registered service mark of the Information Technology Industry Council (ITI). A11y Audit is not affiliated with ITI, W3C or Deque.</p>
+  </div>
+</footer>
+</body>
+</html>
