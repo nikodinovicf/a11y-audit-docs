@@ -55,7 +55,7 @@ With a GitHub Copilot plan you can use AI Insights without an API key. Requests 
 
 1. Install **GitHub Copilot Chat** and sign in. Recent VS Code versions include it; sign in from the Accounts menu or the Chat view. A11y Audit does not depend on it; without it the other providers work as before.
 2. Set `a11y.ai.provider` to `copilot`. Leave `a11y.ai.model` empty.
-3. Run **A11y: Generate AI Insights (advisory)**. The first time, a list of the Copilot models available to you opens (name, family, input limit). The model you pick is saved in `a11y.ai.model`. If that model later disappears, the list opens again.
+3. Run **A11y: Generate AI Insights (advisory)**. The first time, a list of the Copilot models available to you opens (name, family, input limit). The model you pick is saved in `a11y.ai.model`. If that model later disappears, the list opens again. Copilot also lists some models that only VS Code itself may use. If you pick one, the run stops after one request with "cannot be used by extensions", the model is removed from `a11y.ai.model` and not offered again, and **Choose Another Model** opens the list.
 4. On the first request, VS Code asks whether A11y Audit may use the language model. Allow it. You can withdraw it later with **Manage Language Model Access…** in the Accounts menu.
 
 ### Trying it out (for testers)
@@ -225,6 +225,7 @@ Rate limits (HTTP 429) and server errors are retried twice with backoff, honorin
 | `HTTP 400: …` naming the model or `output_config` / `text.format` | The model name is wrong, or the model does not support structured outputs or effort. Pick another model. |
 | Clusters `token_limit` | The request or the answer did not fit the model's token limit. Raise `a11y.ai.maxOutputTokens` or lower the effort, then **Retry failed clusters**. With Copilot, a batch too big for the model's input limit is split automatically; a single cluster that is still too big needs a model with a larger input limit. |
 | `No GitHub Copilot models are available…` | GitHub Copilot Chat is not installed or has not finished loading, you are not signed in, or your organization does not allow extensions to use Copilot models. Open the Chat view once, then run the command again. |
+| `the Copilot model "…" cannot be used by extensions` | Copilot offers this model to VS Code only (for example `gpt-5.6-luna`). Nothing was saved. Click **Choose Another Model**; the model is not offered again. |
 | `Copilot access was not allowed…` | You declined the VS Code prompt. Run the command again and allow it. |
 | `Copilot quota reached…` | Your premium request quota is used up. Wait for the reset shown in the message, or pick a model that does not use premium requests. |
 | `Copilot blocked the request (quota or policy)…` | Copilot blocked A11y Audit for a while after too many requests, or your organization's policy blocked it. Try again later. |

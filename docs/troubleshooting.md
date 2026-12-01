@@ -16,6 +16,7 @@ To report a problem, run **A11y: Copy Diagnostics** and paste the text into an [
 - [A step failed](#step)
 - [A page could not be reached](#network)
 - [A page answered with an HTTP error](#http)
+- [Discover Pages found only the start page](#discover)
 
 <a id="chrome"></a>
 ## Google Chrome was not found
@@ -100,3 +101,13 @@ A page that answers with HTTP 400 or higher is not audited, so error pages never
 | 5xx | Server error. | Check the site in Chrome, then try again. |
 
 Some bot checks ("Verify you are human") answer with HTTP 200. A11y Audit then audits the check page, not yours. When the findings look unrelated to the page, open the page in Chrome; with an `"audit"` block, the report also shows a screenshot of each page as audited.
+
+<a id="discover"></a>
+## Discover Pages found only the start page
+
+The message is "the crawl found no links to other pages on the start page". The crawl opens links only; it never clicks.
+
+- Open **View → Output** and choose **A11y Audit**. Each page read has a line like `/: 14 links, landed on /#/dashboard`.
+  - `0 links, landed on` the app's own sign-in page: the saved session is not valid. Run **A11y: Login (SSO)**, then Discover Pages again.
+  - `went to another site`: the app sent the crawl to a sign-in host A11y Audit does not know. Add that host to `idpHosts`, log in, and run Discover Pages again.
+- The app's menu opens only after a click, or its items are buttons without links: add the paths to `pages` in `a11y.config.json` by hand. Copy them from the address bar, for example `"/#/leave"`.
