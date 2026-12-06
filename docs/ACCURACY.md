@@ -61,9 +61,10 @@ A rule whose evidence says "None yet" or lacks a must-not-report test does not m
 
 | Rule | Criterion | How it decides | Evidence | Status |
 |---|---|---|---|---|
-| `keyboard-activation-enter` | 2.1.1 | A click on a custom control changed the page; Enter did not. | `test/rule-review.test.ts`: must report (span with onclick only, handler on mousedown only); must not (Enter with a 400 ms delay, delegated document handler, control re-rendered on activation, a click that lands on a link inside the control). ACT corpus: reported only on real failures | Violation; real sites: 1 of 1 correct |
+| `keyboard-activation-enter` | 2.1.1 | A click on a custom control changed the page; Enter did not. | `test/rule-review.test.ts`: must report (span with onclick only, handler on mousedown only); must not (Enter with a 400 ms delay, delegated document handler, control re-rendered on activation, a click that lands on a link inside the control; a button that changes only its aria-label). ACT corpus: reported only on real failures | Violation; real sites: 1 of 1 correct |
 | `keyboard-activation-space` | 2.1.1 | A click toggled a custom control; Space did not. | `test/rule-review.test.ts`: must report (checkbox toggled by click only); must not (Space handled on keyup) | Violation; rule test pages, no real-site occurrence yet |
 | `focus-indicator-missing` | 2.4.7 | No pixel changes between focused and unfocused screenshots, measured twice. Never a violation on iframes, embedded objects, form fields (screenshots cover them, and the text caret is their focus sign), or when the page moves focus during the measurement. | Unit and browser tests; `test/rule-review.test.ts`: must report (outline removed); must not (box-shadow with a 250 ms transition), and `test/act-regressions.test.ts` (iframes, page moves focus). ACT corpus: 0 false positives | Violation; real sites: 4 of 4 correct |
+| `focus-removed` | 2.4.7 | The element received focus (a focus event reached it) and focus was on the page itself when focus() returned and still after the settle time, measured twice: a script removed it (W3C failure F55). Focus moved to another element, or given back to a re-rendered control, is not reported. The Tab review for 2.1.1 names the cause. | `test/rule-review.test.ts`: must report (onfocus="blur()", a focus listener that blurs); must not (focus moved to another control, control re-rendered and focused again) | Violation; rule test pages, W3C BAD demo (navigation links) |
 | `dialog-open-keyboard` | 2.1.1 | A click opened a dialog; Enter did not. | `test/rule-review.test.ts`: must report (div role=button opens the dialog on click only); must not (native button, dialog opens after 300 ms) | Violation; rule test pages, no real-site occurrence yet |
 | `menu-open-keyboard` | 2.1.1 | A click opened a menu; Enter and Arrow Down changed nothing that the click changed. | `test/rule-review.test.ts`: must report (span opens the menu on click only); must not (Enter opens a popup without a menu role, as on vuejs.org and IKEA) | Violation; real-site false positives fixed (see [Real-site corpus](#real-site-corpus)), none left |
 | `accordion-keyboard` | 2.1.1 | A click toggled the panel; Enter did not. | Browser test `test/deep-audit.test.ts` (must report) | Violation; rule test pages, no real-site occurrence yet |
@@ -175,8 +176,10 @@ decisions (at least one per rule) with a screenshot of each element. A second pe
 sample of each round (37 decisions, seed 20261129; 51 of the 404 new decisions, seed 20261130) and
 confirmed every one.
 
-Result (2026-11-30, after the fixes below): **735 violations, 735 correct, 0 false positives, 0
-crashed audits.**
+Result (2026-12-05, after the fixes below): **737 violations, 737 correct, 0 false positives, 0
+crashed audits.** Rerun on 2026-12-06 after #40 and #41 and the reload fix in `keyboard.ts` (release
+gate for 0.9.0): the same 737 of 737, 0 false positives. The two added since 2026-11-30 are `focus-indicator-missing` on beograd.rs (Tab
+stops 45 and 90), reviewed by hand.
 
 | Rule | Violations | Sites |
 |---|---|---|
@@ -191,7 +194,7 @@ crashed audits.**
 | `frame-title` | 5 | vuejs.org, beograd.rs, RTS, BBC |
 | `html-has-lang` | 5 | berkshirehathaway.com, craigslist, Space Jam, SQLite, weather.gov |
 | `definition-list` | 4 | arXiv, berkshirehathaway.com, Wikipedia |
-| `focus-indicator-missing` | 4 | angular.dev, beograd.rs |
+| `focus-indicator-missing` | 6 | angular.dev, beograd.rs |
 | `label` | 4 | httpd.apache.org, Debian, Hacker News, RTS |
 | `select-name` | 3 | craigslist, Debian, RTS |
 | `aria-required-attr`, `aria-roles`, `button-name`, `document-title`, `keyboard-activation-enter`, `meta-viewport` | 1 each | BBC, beograd.rs, w3.org, Vimeo, irs.gov, RTS |
@@ -210,6 +213,7 @@ found and fixed; each fix has a test page that fails on the old code:
 | `menu-open-keyboard` | vuejs.org, IKEA | Enter opened a popup without a menu role; only menus were looked for | The key is judged by the same change the click is |
 | `focus-indicator-missing` | react.dev | A search field's only focus sign is the caret, which screenshots hide | Never a violation on form fields |
 | `keyboard-activation-enter` | IKEA | The comparison click landed on a product link inside the button | No comparison when the click would hit another control |
+| `keyboard-activation-enter` | IKEA | Enter changed only the button's `aria-label` (Hide to Show price tags), which was not read | A changed `aria-label` counts as the control's effect |
 | `tabs-arrow-keys` | IKEA | The tabs were past the focus walk's 100th stop, so counted as unreachable | Each tab's own tabIndex decides |
 | `nested-interactive` | MDN | A link in `<summary>`; ACT rule 307n5z does not apply to it | Review on `<summary>` |
 | `color-contrast` | angular.dev | axe read a near-black background as light grey | Violation only when the colours are seen on screen |

@@ -59,7 +59,7 @@ If the session expires during a run, the pages already audited are saved. If the
 Chrome waited for the page's load event and it did not come in time: 45 seconds without an `"audit"` block, or `audit.pageTimeoutMs` (60 seconds by default) with one.
 
 - Open the page in Chrome. A page that never stops loading (a stuck script, a blocked request) times out here too.
-- For a slow page, raise `"pageTimeoutMs"` in the `"audit"` block of `a11y.config.json`. An `"audit"` block also turns on the deeper checks; see the README.
+- For a slow page, set `"pageTimeoutMs"` in `a11y.config.json`, for example `"pageTimeoutMs": 120000`. It works with or without an `"audit"` block; `audit.pageTimeoutMs` wins when both are set.
 - Internal pages may need your VPN.
 
 <a id="selector"></a>
@@ -100,7 +100,15 @@ A page that answers with HTTP 400 or higher is not audited, so error pages never
 | 429 | Too many requests. | Wait a few minutes and audit fewer pages at once. |
 | 5xx | Server error. | Check the site in Chrome, then try again. |
 
-Some bot checks ("Verify you are human") answer with HTTP 200. A11y Audit then audits the check page, not yours. When the findings look unrelated to the page, open the page in Chrome; with an `"audit"` block, the report also shows a screenshot of each page as audited.
+<a id="bot-check"></a>
+## A page showed a bot check
+
+Bot protection (Cloudflare, DataDome, PerimeterX/HUMAN, Imperva Incapsula, AWS WAF) showed its challenge page ("Just a moment…", "Verify you are human") instead of the site. A11y Audit recognises these vendors' challenge pages and marks the page **not audited**, so the challenge's markup is never reported as your site's problems.
+
+- Ask the site's team to allow the audit: an IP allowlist for your computer, or a test environment without bot protection.
+- Some checks trust a signed-in session: log in with **A11y: Login (SSO)** and run the audit again.
+
+Other bot checks are not recognised. When the findings look unrelated to the page, open the page in Chrome; with an `"audit"` block, the report also shows a screenshot of each page as audited.
 
 <a id="discover"></a>
 ## Discover Pages found only the start page
