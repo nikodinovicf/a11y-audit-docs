@@ -19,7 +19,7 @@ observation a person must judge. Recall is given both ways.
 | W3C BAD, "after" pages | precision | 4 | `npm run test:bad` | 0 verified failures | 2026-12-06, release gate for 0.9.0 (PR #44) |
 | Real-site corpus | precision | 67 pages, 44 sites | `npm run test:real` | 737 violations, 737 correct, 0 false positives | 2026-12-06, release gate for 0.9.0 (PR #44) |
 | W3C BAD, "before" pages | recall | 4 pages, 30 A/AA barriers | `npm run test:bad` + matching by hand | 6 violations + 3 reviews of 30; 6 + 10 with `judgementPrompts` | 2026-12-05, `main` at `d656bba` |
-| GOV.UK (GDS) tool audit | recall, against 13 other tools | 142 pages, one barrier each | `npm run test:gds` + matching by hand | 27 violations + 36 reviews = 63 of 142 (44 %), 0 wrong violations | 2026-12-05, branch `feat/review-link-rules` |
+| GOV.UK (GDS) tool audit | recall, against 13 other tools | 142 pages, one barrier each | `npm run test:gds` + matching by hand | 27 violations + 36 reviews = 63 of 142 (44 %), 0 wrong violations; 76 (54 %) with `judgementPrompts` | 2026-12-05, branch `feat/review-link-rules`; `judgementPrompts` 2026-12-07, `main` at `8a5f2a8` |
 
 ## Precision
 
@@ -85,7 +85,7 @@ a person should check). For A11y Audit, a violation is an error and a review a w
 
 | Tool | Found | Found or flagged for manual check |
 |---|---|---|
-| **A11y Audit** (2026-12-05) | **44 %** (19 % as violations) | **44 %**; more with `judgementPrompts`, not yet matched for this run |
+| **A11y Audit** (2026-12-05) | **44 %** (19 % as violations) | **44 %**; **54 %** with `judgementPrompts` (2026-12-07) |
 | SortSite | 40 % | 40 % |
 | Tenon | 34 % | 34 % |
 | AChecker | 31 % | 35 % |
