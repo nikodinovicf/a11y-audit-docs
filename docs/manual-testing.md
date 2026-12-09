@@ -4,7 +4,7 @@ Automated checks find failures and point at risks. They never confirm that a cri
 
 ## Before you start
 
-- **Run the audit with the deeper checks** (`"audit": true` in `a11y.config.json`, see the README). Export the report: the **WCAG conformance risk** table is your test plan. Criteria marked *High* have automated failures, *Medium* have findings to verify, *Unknown* have no automated coverage at all.
+- **Run the audit with the deeper checks** (`"audit": true` in `a11y.config.json`, see the README). Export the report: the **WCAG conformance risk** table is your test plan. Criteria marked *High* have automated failures, *Medium* have findings to verify, *Nothing found by automated checks* had checks that found nothing (confirm by hand), and *Not checked automatically* have no check in this run (test by hand).
 - **Set up assistive technology.** Use at least one desktop screen reader and browser pair that the client's users have:
 
   | Platform | Screen reader | Browser |

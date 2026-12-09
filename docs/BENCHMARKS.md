@@ -15,7 +15,7 @@ observation a person must judge. Recall is given both ways.
 
 | Benchmark | Measures | Pages | Command | Latest result | Measured on |
 |---|---|---|---|---|---|
-| W3C ACT Rules test cases | precision | 1211 test cases | `npm run test:act` (CI) | 0 axe false positives, 0 own-check violations outside `scripts/act-baseline.json`, 0 crashed audits | 2026-12-06, tag `v0.9.0` (release run) |
+| W3C ACT Rules test cases | precision | 1211 test cases | `npm run test:act` (CI) | 0 axe false positives, 0 own-check violations outside `scripts/act-baseline.json`, 0 crashed audits | 2026-12-09, tag `v0.10.0` (release run) |
 | W3C BAD, "after" pages | precision | 4 | `npm run test:bad` | 0 verified failures | 2026-12-06, release gate for 0.9.0 (PR #44) |
 | Real-site corpus | precision | 67 pages, 44 sites | `npm run test:real` | 736 violations, 736 correct, 0 false positives | 2026-12-09, release gate for 0.10.0 (main `26e9416`) |
 | W3C BAD, "before" pages | recall | 4 pages, 30 A/AA barriers | `npm run test:bad` + matching by hand | 6 violations + 3 reviews of 30; 6 + 10 with `judgementPrompts` | 2026-12-05, `main` at `d656bba` |
@@ -131,5 +131,5 @@ Limits of this comparison:
 |---|---|
 | Every pull request | `npm test`, `npm run test:act` (CI) |
 | A rule changes or a new rule may report a violation | `npm run test:real`, then review every new violation in `scripts/real-baseline.json` |
-| Before a release | `npm run test:bad`, `npm run test:real` (release plan, Phase E) |
+| Before a release | `npm run test:bad`, `npm run test:real` |
 | After a recall change | `npm run test:gds` and the BAD matching, then update this file |

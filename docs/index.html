@@ -46,7 +46,7 @@
       <ul class="proof">
         <li><strong>87 of 87</strong> W3C ACT Rules implemented, with 0 false positives on their 1,211 test cases</li>
         <li><strong>736 of 736</strong> reported failures correct on 67 real pages of 44 public sites, each reviewed by hand</li>
-        <li><strong>18 of 55</strong> WCAG 2.2 A/AA criteria can get a verified failure; facts for a person on 31 more</li>
+        <li><strong>18 of 55</strong> WCAG 2.2 A/AA criteria can get a verified failure; facts for a person on 33 more</li>
         <li><strong>68 %</strong> of the 142 barriers in the GOV.UK tool audit found, 27 as verified failures, more than any of the 13 tools GOV.UK tested in 2017 (best: 50 %, counting manual-check flags)</li>
       </ul>
       <p class="small">Method, rule list and every decision: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/ACCURACY.md">the accuracy record</a>. Recall and the GOV.UK comparison, with its limits: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/BENCHMARKS.md#govuk-gds-accessibility-tool-audit">the benchmarks</a>.</p>
@@ -111,7 +111,7 @@
         <div class="card"><h3>Pages behind SSO</h3><p>Okta, Microsoft Entra ID, Google, Auth0, OneLogin, Ping and your own identity provider. The session is kept in VS Code's secret storage.</p></div>
         <div class="card"><h3>Keyboard and focus</h3><p>Tab order, keyboard traps, Enter and Space on custom controls, arrow keys in widgets, and focus visibility measured pixel by pixel.</p></div>
         <div class="card"><h3>Screen-reader evidence</h3><p>The roles, names and states Chrome gives assistive technology, plus live regions, status messages and component behaviour.</p></div>
-        <div class="card"><h3>Checklist with sign-off</h3><p>WCAG&nbsp;2.2, Section&nbsp;508 and EN&nbsp;301&nbsp;549, with test steps per criterion. It never suggests "Supports".</p></div>
+        <div class="card"><h3>Checklist with sign-off</h3><p>WCAG&nbsp;2.2, Section&nbsp;508 and EN&nbsp;301&nbsp;549, with test steps per criterion. Each finding for review is decided once per element, and the decision holds in later audits while the element is unchanged. It never suggests "Supports".</p></div>
         <div class="card"><h3>VPAT&nbsp;2.5 and reports</h3><p>VPAT&nbsp;2.5Rev (INT) as HTML and JSON, an HTML report, a remediation plan and a CSV for Jira.</p></div>
         <div class="card"><h3>Run comparison</h3><p>Fixed, new and unchanged failures between two runs, and a remediation tracker for the next audit.</p></div>
       </div>

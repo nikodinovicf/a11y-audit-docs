@@ -193,7 +193,7 @@ ad iframe on rts.rs and on bbc.com/weather (`frame-title`), and a survey popup o
 | `list` | 18 | python.org, react.dev, SQLite |
 | `aria-required-children` | 11 | python.org, RTS, beograd.rs |
 | `image-alt` | 7 | weather.gov, Wikipedia, Hacker News |
-| `frame-title` | 5 | vuejs.org, beograd.rs, RTS, BBC |
+| `frame-title` | 4 | vuejs.org, beograd.rs, BBC |
 | `html-has-lang` | 5 | berkshirehathaway.com, craigslist, Space Jam, SQLite, weather.gov |
 | `definition-list` | 4 | arXiv, berkshirehathaway.com, Wikipedia |
 | `focus-indicator-missing` | 6 | angular.dev, beograd.rs |
