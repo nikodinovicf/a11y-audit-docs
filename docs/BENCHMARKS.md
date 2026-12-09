@@ -17,9 +17,9 @@ observation a person must judge. Recall is given both ways.
 |---|---|---|---|---|---|
 | W3C ACT Rules test cases | precision | 1211 test cases | `npm run test:act` (CI) | 0 axe false positives, 0 own-check violations outside `scripts/act-baseline.json`, 0 crashed audits | 2026-12-06, tag `v0.9.0` (release run) |
 | W3C BAD, "after" pages | precision | 4 | `npm run test:bad` | 0 verified failures | 2026-12-06, release gate for 0.9.0 (PR #44) |
-| Real-site corpus | precision | 67 pages, 44 sites | `npm run test:real` | 737 violations, 737 correct, 0 false positives | 2026-12-06, release gate for 0.9.0 (PR #44) |
+| Real-site corpus | precision | 67 pages, 44 sites | `npm run test:real` | 736 violations, 736 correct, 0 false positives | 2026-12-09, release gate for 0.10.0 (main `26e9416`) |
 | W3C BAD, "before" pages | recall | 4 pages, 30 A/AA barriers | `npm run test:bad` + matching by hand | 6 violations + 3 reviews of 30; 6 + 10 with `judgementPrompts` | 2026-12-05, `main` at `d656bba` |
-| GOV.UK (GDS) tool audit | recall, against 13 other tools | 142 pages, one barrier each | `npm run test:gds` + matching by hand | 27 violations + 36 reviews = 63 of 142 (44 %), 0 wrong violations; 76 (54 %) with `judgementPrompts` | 2026-12-05, branch `feat/review-link-rules`; `judgementPrompts` 2026-12-07, `main` at `8a5f2a8` |
+| GOV.UK (GDS) tool audit | recall, against 13 other tools | 142 pages, one barrier each | `npm run test:gds` + matching by hand | 27 violations + 69 reviews = 96 of 142 (68 %), 0 wrong violations; 107 (75 %) with `judgementPrompts`. WCAG 2.2 A/AA barriers only: 80 of 96 (83 %) | 2026-12-09, branch `feat/gds-phase4` at `0503f5c` |
 
 ## Precision
 
@@ -29,6 +29,17 @@ The W3C ACT Rules Community Group publishes test pages for each rule, marked pas
 inapplicable. `scripts/act-corpus.ts` audits every page and fails on any axe violation on a passed
 or inapplicable page, and on any own-check violation not listed (with its reason) in
 `scripts/act-baseline.json`. Runs in CI on every pull request.
+
+`npm run act:earl` turns the last run into `.act-corpus/earl.json`: the W3C ACT implementation report
+(EARL, JSON-LD) for our own rules, one assertion per test case. A violation is `failed`, a review
+`cantTell`, nothing reported `passed`. Rules from axe-core are left out: they are axe's, and axe is
+already listed by W3C. The script exits 1 if an own rule reports a violation on a passed or
+inapplicable example.
+
+Measured 2026-12-09 (ACT corpus 4ce3d61, branch `feat/act-earl`): 511 test cases, 27 own rules,
+613 assertions: 3 `failed`, 319 `cantTell`, 291 `passed`. No own rule reports a violation on a
+passed or inapplicable example. 53 failed examples are missed, 38 of them by
+`media-alternative-check`; W3C counts a rule with missed failed examples as partially consistent.
 
 ### W3C BAD "after" pages
 
@@ -85,7 +96,7 @@ a person should check). For A11y Audit, a violation is an error and a review a w
 
 | Tool | Found | Found or flagged for manual check |
 |---|---|---|
-| **A11y Audit** (2026-12-05) | **44 %** (19 % as violations) | **44 %**; **54 %** with `judgementPrompts` (2026-12-07) |
+| **A11y Audit** (2026-12-09) | **68 %** (19 % as violations) | **68 %**; **75 %** with `judgementPrompts` |
 | SortSite | 40 % | 40 % |
 | Tenon | 34 % | 34 % |
 | AChecker | 31 % | 35 % |
@@ -103,10 +114,14 @@ a person should check). For A11y Audit, a violation is an error and a review a w
 Limits of this comparison:
 
 - The other tools' results are from 2017 and were scored by GDS; A11y Audit's are scored by us.
-- A first run the same day, before the link, structure and keyboard-trap review rules, found 49
-  (35 %); 61 (43 %) with `judgementPrompts`.
+- Earlier runs: 49 (35 %) on 2026-12-05 before the link, structure and keyboard-trap review rules;
+  63 (44 %) later that day; 76 (54 %) with `judgementPrompts` on 2026-12-07. GOV.UK Phase 0
+  added 11 on 2026-12-08, all as reviews; Phases 1 to 3
+  took it to 91 (64 %), Phase 4 to 96 (68 %) on 2026-12-09.
 - Some GDS barriers are not WCAG failures (`<font>`, `<center>`, italics, all caps). A11y Audit
-  does not report them and they count as missed.
+  does not report them and they count as missed. Of the 96 barriers that fail a WCAG 2.2 A or AA
+  criterion, A11y Audit finds 80 (83 %), 90 (94 %) with `judgementPrompts`; the WCAG column of
+  [benchmarks/gds-2017.md](benchmarks/gds-2017.md) shows the criterion per barrier.
 - Violations alone are lower than axe's 2017 score on purpose: axe best-practice rules,
   duplicate `id` (4.1.1, obsolete in WCAG 2.2) and anything not verified are reviews or not reported.
 

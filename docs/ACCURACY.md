@@ -179,7 +179,9 @@ confirmed every one.
 Result (2026-12-05, after the fixes below): **737 violations, 737 correct, 0 false positives, 0
 crashed audits.** Rerun on 2026-12-06 after #40 and #41 and the reload fix in `keyboard.ts` (release
 gate for 0.9.0): the same 737 of 737, 0 false positives. The two added since 2026-11-30 are `focus-indicator-missing` on beograd.rs (Tab
-stops 45 and 90), reviewed by hand.
+stops 45 and 90), reviewed by hand. Rerun on 2026-12-09 for 0.10.0 (main `26e9416`): **736 violations, 736 correct, 0 false
+positives.** Three reviewed violations did not appear in that run, each on content that changes between loads: an
+ad iframe on rts.rs and on bbc.com/weather (`frame-title`), and a survey popup on nasa.gov (`focus-indicator-missing`).
 
 | Rule | Violations | Sites |
 |---|---|---|
