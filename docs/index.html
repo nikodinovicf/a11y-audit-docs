@@ -5,305 +5,252 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A11y Audit: accessibility audits you can defend</title>
 <meta name="description" content="A VS Code extension that audits live pages, including pages behind SSO, against WCAG 2.2 A/AA. It reports a failure only when it is certain, gives everything else to a person, and builds the VPAT 2.5 from what that person confirmed.">
-<meta name="color-scheme" content="light">
-<link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Apply saved display settings before first paint.
+  try { const p = JSON.parse(localStorage.getItem('a11y-display') || '{}'); for (const k in p) document.documentElement.dataset[k] = p[k]; } catch (e) {}
+  document.documentElement.classList.add('js');
+</script>
 <link rel="stylesheet" href="home.css">
-<script>document.documentElement.classList.add('js')</script>
 <script src="home.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to main content</a>
 
-<header class="strip">
-  <div class="strip-in">
-    <a class="mark" href="./"><span class="mark-name">A11y Audit</span><span class="mark-file">File v0.11.1</span></a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="./"><span class="logo-dots" aria-hidden="true">⠁⠼⠁⠁⠽</span> A11y Audit</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#verdicts">Verdicts</a></li>
+        <li><a href="#results">Results</a></li>
         <li><a href="#accuracy">Accuracy</a></li>
         <li><a href="#workflow">Workflow</a></li>
         <li><a href="#price">Price</a></li>
-        <li><a href="#faq">FAQ</a></li>
         <li><a href="trust.html">Trust</a></li>
       </ul>
     </nav>
-    <a class="btn btn-ink btn-sm" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install</a>
+    <button class="disp-btn" type="button" aria-expanded="false" aria-controls="display" hidden>Display</button>
+  </div>
+  <div class="display" id="display" hidden>
+    <form class="wrap display-in" aria-label="Display settings">
+      <fieldset>
+        <legend>Text size</legend>
+        <label><input type="radio" name="text" value=""> Default</label>
+        <label><input type="radio" name="text" value="125"> Large</label>
+        <label><input type="radio" name="text" value="150"> Larger</label>
+      </fieldset>
+      <fieldset>
+        <legend>Colours</legend>
+        <label><input type="radio" name="theme" value=""> System</label>
+        <label><input type="radio" name="theme" value="light"> Light</label>
+        <label><input type="radio" name="theme" value="dark"> Dark</label>
+        <label><input type="radio" name="theme" value="contrast"> High contrast</label>
+      </fieldset>
+      <fieldset>
+        <legend>Motion</legend>
+        <label><input type="radio" name="motion" value=""> System</label>
+        <label><input type="radio" name="motion" value="reduce"> None</label>
+      </fieldset>
+      <p class="display-note">Saved in this browser only.</p>
+    </form>
   </div>
 </header>
 
 <main id="main">
-
-  <!-- Hero: headline left, one criterion stamped three times right -->
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="hero-copy">
-      <p class="meta">VS Code extension · WCAG 2.2 A/AA · Section 508 · EN 301 549</p>
-      <h1 id="hero-h">Accessibility audits you can defend.</h1>
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <div class="hero-text">
+      <p class="kicker">VS Code extension for WCAG 2.2 A/AA, Section 508 and EN 301 549</p>
+      <h1 id="hero-h">Accessibility audits <mark>you can defend.</mark></h1>
       <p class="lead">A11y Audit checks live pages from inside VS Code, including pages behind single sign-on. It reports a failure only when the evidence is certain. Everything else goes to a person with the steps to check it, and the VPAT is built from what that person confirmed.</p>
       <div class="cta">
-        <a class="btn btn-ink" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
-        <a class="link-arrow" href="#accuracy">Read the accuracy record</a>
+        <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
+        <a class="more" href="#accuracy">See the accuracy record</a>
       </div>
-      <p class="fine">Free for individuals and teams of up to 5. Runs locally in your own Google Chrome.</p>
+      <p class="small">Free for individuals and organizations with up to 5 employees. Runs locally in your own Google Chrome.</p>
     </div>
-
-    <figure class="sheet" aria-labelledby="sheet-cap">
-      <div class="sheet-head">
-        <span class="mono">WCAG 1.1.1</span>
-        <span class="sheet-title">Non-text Content</span>
-        <span class="mono sheet-src">W3C BAD demo · 4 pages</span>
-      </div>
-      <ol class="sheet-rows">
-        <li class="row">
-          <p><strong>122 images without a text alternative</strong> on 4 of 4 pages. axe-core rule <code>image-alt</code>.</p>
-          <span class="stamp stamp-fail" style="--d:.5s">Verified failure</span>
-        </li>
-        <li class="row">
-          <p><strong>24 images hidden from assistive technology</strong> on 3 pages. Are they purely decorative?</p>
-          <span class="stamp stamp-ask" style="--d:1.15s">Needs a person</span>
-        </li>
-        <li class="row">
-          <p><strong>Rated Does Not Support</strong> by the auditor, with the evidence above. This rating goes into the VPAT.</p>
-          <span class="stamp stamp-ok" style="--d:1.8s">Signed off</span>
-        </li>
-      </ol>
-      <figcaption id="sheet-cap">One criterion from a real run on the W3C Before-and-After demo.</figcaption>
+    <figure class="braille" role="img" aria-label="The word a11y written in braille, five cells of raised dots">
+      <!-- a, number sign, a, a, y: Unified English Braille. Dots 1-2-3 left column, 4-5-6 right. -->
+      <span class="cell" data-dots="1"></span>
+      <span class="cell" data-dots="3456"></span>
+      <span class="cell" data-dots="1"></span>
+      <span class="cell" data-dots="1"></span>
+      <span class="cell" data-dots="13456"></span>
     </figure>
   </section>
 
-  <!-- A: verdicts -->
-  <section id="verdicts" class="ex" aria-labelledby="verdicts-h">
-    <p class="ex-tag" aria-hidden="true">Exhibit A</p>
-    <div class="ex-body">
-      <h2 id="verdicts-h">Facts on one side. Judgment on the other.</h2>
-      <p class="sub">Every result is one of three kinds, and the tool only gets to decide the first.</p>
-      <div class="split" data-reveal>
-        <div class="split-col">
-          <span class="stamp stamp-fail">Verified failure</span>
-          <p>Certain from the evidence, on a rule with a published accuracy record. If it isn't certain, the tool doesn't call it a failure.</p>
-        </div>
-        <div class="split-col">
-          <span class="stamp stamp-ask">Needs a person</span>
-          <p>What the tool measured, the one question only a person can answer, and the steps to check it.</p>
-        </div>
-        <div class="split-col">
-          <span class="stamp stamp-ok">Sign-off</span>
-          <p>Your rating per criterion, with your name, date and evidence. Nothing passes automatically: only a person can rate a criterion Supports.</p>
-        </div>
-      </div>
-      <p class="aside"><span class="mono">Why so many “Needs a person”?</span> A wrong failure in a client's VPAT costs more than a check by a person.</p>
-    </div>
-  </section>
-
-  <!-- B: accuracy ledger -->
-  <section id="accuracy" class="ex" aria-labelledby="accuracy-h">
-    <p class="ex-tag" aria-hidden="true">Exhibit B</p>
-    <div class="ex-body">
-      <h2 id="accuracy-h">The accuracy record is public. Check it.</h2>
-      <dl class="ledger">
-        <div class="lrow" data-reveal>
-          <dt><span class="num" data-count="87">87</span><span class="of">/ 87</span></dt>
-          <dd><strong>W3C ACT Rules implemented.</strong> 0 false positives on their 1,211 test cases.</dd>
-        </div>
-        <div class="lrow" data-reveal>
-          <dt><span class="num" data-count="1228">1,228</span><span class="of">/ 1,228</span></dt>
-          <dd><strong>Reported failures correct</strong> on 89 real pages of 60 public sites, each reviewed by hand.</dd>
-        </div>
-        <div class="lrow" data-reveal>
-          <dt><span class="num" data-count="68">68</span><span class="of">%</span></dt>
-          <dd><strong>Of the 142 barriers in the GOV.UK tool audit found</strong>, 29 of them as verified failures. The best of the 13 tools GOV.UK tested in 2017 found 50&nbsp;%, counting manual-check flags.</dd>
-        </div>
-        <div class="lrow" data-reveal>
-          <dt><span class="num" data-count="32">32</span><span class="of">/ 37</span></dt>
-          <dd><strong>Approved W3C ACT rules consistent</strong>, scored the way the <a href="https://www.w3.org/WAI/standards-guidelines/act/implementations/">W3C implementations page</a> scores a tool. axe-core: 30.</dd>
-        </div>
-        <div class="lrow" data-reveal>
-          <dt><span class="num" data-count="19">19</span><span class="of">/ 55</span></dt>
-          <dd><strong>WCAG 2.2 A/AA criteria can get a verified failure.</strong> On 33 more, the tool collects facts for a person.</dd>
-        </div>
-      </dl>
-      <p class="sources">Method, rule list and every decision: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/ACCURACY.md">the accuracy record</a>. Recall and the GOV.UK comparison, with its limits: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/BENCHMARKS.md#govuk-gds-accessibility-tool-audit">the benchmarks</a>.</p>
-
-      <ul class="roles" aria-label="Who it is for">
-        <li><span class="role">Auditors and agencies</span> Deliver a report and a VPAT that still hold when the client's developers check them.</li>
-        <li><span class="role">QA teams</span> Audit internal apps behind Okta, Entra ID or Google sign-in, then compare runs to see what was fixed.</li>
-        <li><span class="role">Compliance teams</span> Prepare a conformance report with evidence for each criterion and a person's sign-off on every rating.</li>
+  <section class="strip" aria-labelledby="run-h">
+    <div class="wrap">
+      <h2 id="run-h" class="strip-h">One criterion from a real run: WCAG 1.1.1 on the W3C Before-and-After demo, 4 pages</h2>
+      <ul class="run">
+        <li class="v-fail"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg><span class="run-n">122</span> <span class="run-t">images without a text alternative. <strong>Verified failure.</strong></span></li>
+        <li class="v-ask"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V16M12 20.5v.01"/></svg><span class="run-n">24</span> <span class="run-t">images hidden from assistive technology. Decorative? <strong>Needs a person.</strong></span></li>
+        <li class="v-ok"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="run-n">1</span> <span class="run-t">rating, Does Not Support, made by the auditor with that evidence. <strong>Signed off.</strong></span></li>
       </ul>
     </div>
   </section>
 
-  <!-- C: workflow -->
-  <section id="workflow" class="ex" aria-labelledby="workflow-h">
-    <p class="ex-tag" aria-hidden="true">Exhibit C</p>
-    <div class="ex-body">
-      <h2 id="workflow-h">From a URL to a signed VPAT in four steps.</h2>
-      <ol class="steps">
-        <li class="step">
-          <div class="step-text">
-            <span class="step-n mono">01</span>
-            <h3>Choose the pages</h3>
-            <p>Audit one URL with no setup, or let Discover Pages fill the list from the sitemap. For an app behind a login, sign in once in Chrome, MFA included. If the session expires, the audit stops instead of auditing a sign-in page.</p>
-          </div>
-          <figure class="step-fig palette" data-iris aria-label="VS Code command palette with A11y Audit commands">
-            <div class="pal-input"><span class="mono">&gt; A11y:</span></div>
-            <ul class="pal-list mono">
-              <li class="on">A11y: Audit a URL</li>
-              <li>A11y: Discover Pages</li>
-              <li>A11y: Login</li>
-              <li>A11y: Run Audit</li>
-            </ul>
-          </figure>
-        </li>
-        <li class="step">
-          <div class="step-text">
-            <span class="step-n mono">02</span>
-            <h3>Run the audit</h3>
-            <p>axe-core plus keyboard, focus, accessibility-tree, live-region and component checks run in your own Chrome. Results land in VS Code, grouped by page and WCAG criterion.</p>
-          </div>
-          <figure class="step-fig" data-iris>
-            <img src="images/report-finding.png" width="2200" height="870" loading="lazy" alt="A finding in the report: automated violation “Images must have alternative text”, WCAG 1.1.1, critical, high confidence, 122 elements, with a table of elements per page for desktop and mobile.">
-          </figure>
-        </li>
-        <li class="step">
-          <div class="step-text">
-            <span class="step-n mono">03</span>
-            <h3>Confirm in the checklist</h3>
-            <p>Each criterion of WCAG 2.2, Section 508 and EN 301 549 comes with test steps, the audit's suggestion and a field for your rating and evidence. You decide each item once per element; the decision holds in later audits while the element is unchanged.</p>
-          </div>
-          <figure class="step-fig" data-iris>
-            <img src="images/checklist.png" width="1000" height="900" loading="lazy" alt="The checklist in VS Code: criterion 1.1.1 with a conformance level field, remarks, the automated failures and a suggestion of Does Not Support with a Use suggestion button.">
-          </figure>
-        </li>
-        <li class="step">
-          <div class="step-text">
-            <span class="step-n mono">04</span>
-            <h3>Export the deliverable</h3>
-            <p>VPAT 2.5Rev (INT) as HTML and JSON, an HTML report, a remediation plan and a CSV for Jira. Next time, compare runs to see fixed, new and unchanged failures.</p>
-          </div>
-          <figure class="step-fig" data-iris>
-            <img src="images/vpat-wcag-table.png" width="2000" height="1520" loading="lazy" alt="The exported VPAT table: 1.1.1 Non-text Content rated Does Not Support, with remarks citing the 122 failing elements confirmed by a person; 1.2.1 rated Not Applicable.">
-          </figure>
-        </li>
-      </ol>
-    </div>
+  <section id="results" class="sec wrap" aria-labelledby="results-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠁</span> 1</p>
+    <h2 id="results-h"><span class="hl">Facts</span> on one side, judgment on the other</h2>
+    <p class="intro">Every result is one of three kinds. The tool decides only the first.</p>
+    <dl class="kinds">
+      <div class="v-fail">
+        <dt><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg> Verified failure</dt>
+        <dd>Certain from the evidence, on a rule with a published accuracy record. If it isn't certain, the tool doesn't call it a failure.</dd>
+      </div>
+      <div class="v-ask">
+        <dt><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V16M12 20.5v.01"/></svg> Needs a person</dt>
+        <dd>What the tool measured, the one question only a person can answer, and the steps to check it.</dd>
+      </div>
+      <div class="v-ok">
+        <dt><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg> Sign-off</dt>
+        <dd>Your rating per criterion, with your name, date and evidence. Nothing passes automatically: only a person can rate a criterion Supports.</dd>
+      </div>
+    </dl>
+    <p class="note"><strong>Why so many “Needs a person”?</strong> A wrong failure in a client's VPAT costs more than a check by a person.</p>
   </section>
 
-  <!-- D: spec sheet -->
-  <section id="checks" class="ex" aria-labelledby="checks-h">
-    <p class="ex-tag" aria-hidden="true">Exhibit D</p>
-    <div class="ex-body">
-      <h2 id="checks-h">What it checks, and what you get.</h2>
-      <dl class="spec">
-        <div data-reveal><dt>Sign-in</dt><dd>Okta, Microsoft Entra ID, Google, Auth0, OneLogin, Ping and your own identity provider. The session is kept in VS Code's secret storage.</dd></div>
-        <div data-reveal><dt>Keyboard and focus</dt><dd>Tab order, keyboard traps, Enter and Space on custom controls, arrow keys in widgets, and focus visibility measured pixel by pixel.</dd></div>
-        <div data-reveal><dt>Screen-reader evidence</dt><dd>The roles, names and states Chrome gives assistive technology, plus live regions, status messages and component behaviour.</dd></div>
-        <div data-reveal><dt>Markup rules</dt><dd>axe-core, with every rule's accuracy on record.</dd></div>
-        <div data-reveal><dt>Checklist</dt><dd>WCAG 2.2, Section 508 and EN 301 549 with test steps per criterion. It never suggests “Supports”.</dd></div>
-        <div data-reveal><dt>Exports</dt><dd>VPAT 2.5Rev (INT) as HTML and JSON, HTML report, remediation plan, CSV for Jira, remediation tracker.</dd></div>
-        <div data-reveal><dt>Claude Code</dt><dd>The same audit as a plugin: every command as a slash command, findings explained with their evidence, fixes applied only with your approval of each edit, then a recheck. <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/claude-code.md">Set it up</a></dd></div>
-        <div data-reveal><dt>AI Insights <span class="opt">optional</span></dt><dd>Explanations of findings with your own Anthropic or OpenAI key, or GitHub Copilot. Advisory only: they never change a result.</dd></div>
-      </dl>
-    </div>
+  <section id="accuracy" class="sec wrap" aria-labelledby="accuracy-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠃</span> 2</p>
+    <h2 id="accuracy-h">The accuracy record is <span class="hl">public</span></h2>
+    <table class="acc">
+      <caption>Accuracy of A11y Audit 0.11.1, from the published accuracy record</caption>
+      <thead><tr><th scope="col">Result</th><th scope="col">What was measured</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">87 of 87</th><td>W3C ACT Rules implemented, with 0 false positives on their 1,211 test cases.</td></tr>
+        <tr><th scope="row">1,228 of 1,228</th><td>Reported failures correct on 89 real pages of 60 public sites, each reviewed by hand.</td></tr>
+        <tr><th scope="row">68 %</th><td>Of the 142 barriers in the GOV.UK tool audit found, 29 as verified failures. The best of the 13 tools GOV.UK tested in 2017 found 50 %, counting manual-check flags.</td></tr>
+        <tr><th scope="row">32 of 37</th><td>Approved W3C ACT rules consistent, scored the way the <a href="https://www.w3.org/WAI/standards-guidelines/act/implementations/">W3C implementations page</a> scores a tool. axe-core: 30.</td></tr>
+        <tr><th scope="row">19 of 55</th><td>WCAG 2.2 A/AA criteria that can get a verified failure. On 33 more, the tool collects facts for a person.</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Method, rule list and every decision: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/ACCURACY.md">the accuracy record</a>. Recall and the GOV.UK comparison, with its limits: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/BENCHMARKS.md#govuk-gds-accessibility-tool-audit">the benchmarks</a>.</p>
+
+    <h3 class="sub-h">Made for the person who signs the report</h3>
+    <ul class="roles">
+      <li><strong>Auditors and agencies.</strong> Deliver a report and a VPAT that still hold when the client's developers check them.</li>
+      <li><strong>QA teams.</strong> Audit internal apps behind Okta, Entra ID or Google sign-in, then compare runs to see what was fixed.</li>
+      <li><strong>Compliance teams.</strong> Prepare a conformance report with evidence for each criterion and a person's sign-off on every rating.</li>
+    </ul>
   </section>
 
-  <!-- E: scope -->
-  <section id="scope" class="ex" aria-labelledby="scope-h">
-    <p class="ex-tag" aria-hidden="true">Exhibit E</p>
-    <div class="ex-body">
-      <h2 id="scope-h">Where the tool stops.</h2>
-      <div class="scope" role="table" aria-labelledby="scope-h">
-        <div class="scope-row scope-head" role="row">
-          <span role="columnheader">A11y Audit is</span>
-          <span role="columnheader">A11y Audit is not</span>
-        </div>
-        <div class="scope-row" role="row" data-reveal>
-          <span role="cell">A tool that speeds up an accessibility audit and the VPAT</span>
-          <span role="cell" class="not">A replacement for an accessibility specialist</span>
-        </div>
-        <div class="scope-row" role="row" data-reveal>
-          <span role="cell">Evidence for a person's rating of each WCAG criterion</span>
-          <span role="cell" class="not">A certificate of WCAG, ADA or Section 508 conformance</span>
-        </div>
-        <div class="scope-row" role="row" data-reveal>
-          <span role="cell">Automated checks in a real browser, with the keyboard</span>
-          <span role="cell" class="not">A screen-reader test with NVDA, JAWS or VoiceOver. That stays manual.</span>
-        </div>
-        <div class="scope-row" role="row" data-reveal>
-          <span role="cell">A local tool: pages, screenshots and results stay on your computer</span>
-          <span role="cell" class="not">A cloud service that collects your clients' URLs or content</span>
-        </div>
+  <section id="workflow" class="sec wrap" aria-labelledby="workflow-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠉</span> 3</p>
+    <h2 id="workflow-h">From a URL to a <span class="hl">signed VPAT</span></h2>
+    <ol class="steps">
+      <li class="step">
+        <h3>Choose the pages</h3>
+        <p>Run <kbd>A11y: Audit a URL</kbd> with no setup, or <kbd>A11y: Discover Pages</kbd> to fill the list from the sitemap. For an app behind a login, sign in once in Chrome with <kbd>A11y: Login</kbd>, MFA included. If the session expires, the audit stops instead of auditing a sign-in page.</p>
+      </li>
+      <li class="step">
+        <h3>Run the audit</h3>
+        <p>axe-core plus keyboard, focus, accessibility-tree, live-region and component checks run in your own Chrome. Results land in VS Code, grouped by page and WCAG criterion.</p>
+        <figure><img src="images/report-finding.png" width="2200" height="870" loading="lazy" alt="A finding in the report: automated violation “Images must have alternative text”, WCAG 1.1.1, critical, high confidence, 122 elements, with a table of elements per page for desktop and mobile."></figure>
+      </li>
+      <li class="step">
+        <h3>Confirm in the checklist</h3>
+        <p>Each criterion of WCAG 2.2, Section 508 and EN 301 549 comes with test steps, the audit's suggestion and a field for your rating and evidence. You decide each item once per element; the decision holds in later audits while the element is unchanged.</p>
+        <figure><img src="images/checklist.png" width="1000" height="900" loading="lazy" alt="The checklist in VS Code: criterion 1.1.1 with a conformance level field, remarks, the automated failures and a suggestion of Does Not Support with a Use suggestion button."></figure>
+      </li>
+      <li class="step">
+        <h3>Export the deliverable</h3>
+        <p>VPAT 2.5Rev (INT) as HTML and JSON, an HTML report, a remediation plan and a CSV for Jira. Next time, compare runs to see fixed, new and unchanged failures.</p>
+        <figure><img src="images/vpat-wcag-table.png" width="2000" height="1520" loading="lazy" alt="The exported VPAT table: 1.1.1 Non-text Content rated Does Not Support, with remarks citing the 122 failing elements confirmed by a person; 1.2.1 rated Not Applicable."></figure>
+      </li>
+    </ol>
+  </section>
+
+  <section id="checks" class="sec wrap" aria-labelledby="checks-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠙</span> 4</p>
+    <h2 id="checks-h">What it checks, <span class="hl">what you get</span></h2>
+    <dl class="spec">
+      <div><dt>Sign-in</dt><dd>Okta, Microsoft Entra ID, Google, Auth0, OneLogin, Ping and your own identity provider. The session is kept in VS Code's secret storage.</dd></div>
+      <div><dt>Keyboard and focus</dt><dd>Tab order, keyboard traps, Enter and Space on custom controls, arrow keys in widgets, and focus visibility measured pixel by pixel.</dd></div>
+      <div><dt>Screen-reader evidence</dt><dd>The roles, names and states Chrome gives assistive technology, plus live regions, status messages and component behaviour.</dd></div>
+      <div><dt>Markup rules</dt><dd>axe-core, with every rule's accuracy on record.</dd></div>
+      <div><dt>Checklist</dt><dd>WCAG 2.2, Section 508 and EN 301 549 with test steps per criterion. It never suggests “Supports”.</dd></div>
+      <div><dt>Exports</dt><dd>VPAT 2.5Rev (INT) as HTML and JSON, HTML report, remediation plan, CSV for Jira, remediation tracker.</dd></div>
+      <div><dt>Claude Code</dt><dd>The same audit as a plugin: every command as a slash command, findings explained with their evidence, fixes applied only with your approval of each edit, then a recheck. <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/claude-code.md">Set up the plugin</a></dd></div>
+      <div><dt>AI Insights (optional)</dt><dd>Explanations of findings with your own Anthropic or OpenAI key, or GitHub Copilot. Advisory only: they never change a result.</dd></div>
+    </dl>
+  </section>
+
+  <section id="limits" class="sec wrap" aria-labelledby="limits-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠑</span> 5</p>
+    <h2 id="limits-h">Where the <span class="hl">tool stops</span></h2>
+    <table class="limits">
+      <caption class="visually-hidden">What A11y Audit is and is not</caption>
+      <thead><tr><th scope="col">A11y Audit is</th><th scope="col">A11y Audit is not</th></tr></thead>
+      <tbody>
+        <tr><td>A tool that speeds up an accessibility audit and the VPAT</td><td>A replacement for an accessibility specialist</td></tr>
+        <tr><td>Evidence for a person's rating of each WCAG criterion</td><td>A certificate of WCAG, ADA or Section 508 conformance</td></tr>
+        <tr><td>Automated checks in a real browser, with the keyboard</td><td>A screen-reader test with NVDA, JAWS or VoiceOver. That stays manual.</td></tr>
+        <tr><td>A local tool: pages, screenshots and results stay on your computer</td><td>A cloud service that collects your clients' URLs or content</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="data" class="sec wrap" aria-labelledby="data-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠋</span> 6</p>
+    <h2 id="data-h">Your clients' data <span class="hl">stays with you</span></h2>
+    <ul class="ticks">
+      <li>Pages, screenshots and results stay on your computer. The extension has no telemetry.</li>
+      <li>Your sign-in session lives in VS Code's secret storage, never in a file or a log.</li>
+      <li>AI Insights stay off until you run them. Then only redacted findings go to the provider you chose.</li>
+      <li>The keyboard journey blocks every request that is not GET, HEAD or OPTIONS, and never presses controls like delete, pay or sign out.</li>
+    </ul>
+    <p><a class="more" href="trust.html">Read the trust and security details</a></p>
+  </section>
+
+  <section id="price" class="sec wrap" aria-labelledby="price-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠛</span> 7</p>
+    <h2 id="price-h"><span class="hl">Price</span></h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p>For individuals and organizations with up to 5 employees, production use included.</p>
+        <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
+      </div>
+      <div class="plan">
+        <h3>Commercial license</h3>
+        <p>For organizations with more than 5 employees.</p>
+        <a class="btn btn-2" href="https://github.com/nikodinovicf/a11y-audit-docs/issues/new?title=Commercial%20license%20request">Request a license</a>
       </div>
     </div>
+    <p class="small">Licensed under BUSL-1.1. Each version becomes MIT four years after its release. Needs VS Code 1.90 or later and Google Chrome.</p>
   </section>
 
-  <!-- F: data, dark band -->
-  <section id="data" class="band" aria-labelledby="data-h">
-    <div class="band-in">
-      <p class="ex-tag" aria-hidden="true">Exhibit F</p>
-      <div class="ex-body">
-        <h2 id="data-h">Your clients' data stays on your computer.</h2>
-        <ol class="band-list">
-          <li><span class="mono" aria-hidden="true">01</span> Pages, screenshots and results stay local. The extension has no telemetry.</li>
-          <li><span class="mono" aria-hidden="true">02</span> Your sign-in session lives in VS Code's secret storage, never in a file or a log.</li>
-          <li><span class="mono" aria-hidden="true">03</span> AI Insights stay off until you run them. Then only redacted findings go to the provider you chose.</li>
-          <li><span class="mono" aria-hidden="true">04</span> The keyboard journey blocks every request that is not GET, HEAD or OPTIONS, and never presses controls like delete, pay or sign out.</li>
-        </ol>
-        <a class="link-arrow on-dark" href="trust.html">Trust and security details</a>
-      </div>
+  <section id="faq" class="sec wrap" aria-labelledby="faq-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠓</span> 8</p>
+    <h2 id="faq-h">Questions <span class="hl">before you install</span></h2>
+    <div class="faq">
+      <details><summary>Does it make my site WCAG compliant?</summary><p>No. It finds failures it can prove and shows what a person must check. Conformance needs a manual review, including tests with screen readers.</p></details>
+      <details><summary>Can it audit pages behind Okta, Microsoft Entra ID or another SSO?</summary><p>Yes. You sign in once in a Chrome window, MFA included. The session is reused for every page and kept in VS Code's secret storage. See the <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/sso-setup.md">SSO setup guide</a>.</p></details>
+      <details><summary>Does my data leave my computer?</summary><p>Only to the pages you audit. If you run AI Insights and confirm the estimate, redacted findings go to the AI provider you chose.</p></details>
+      <details><summary>How is it different from axe DevTools or Lighthouse?</summary><p>It uses axe-core for markup rules and adds keyboard, focus and component checks. It audits many pages behind a login, keeps a person's confirmation step, and exports a VPAT. Its accuracy record is public.</p></details>
+      <details><summary>Can the audit change data in the app?</summary><p>The audit only loads the pages you list, unless you script interaction steps. The optional keyboard journey blocks every request that is not GET, HEAD or OPTIONS, and never activates controls named like delete, send, pay or sign out. Use a staging app and a test account anyway.</p></details>
     </div>
   </section>
 
-  <!-- G: price -->
-  <section id="price" class="ex" aria-labelledby="price-h">
-    <p class="ex-tag" aria-hidden="true">Exhibit G</p>
-    <div class="ex-body">
-      <h2 id="price-h">Price</h2>
-      <div class="price">
-        <div class="price-col">
-          <p class="price-amt">Free</p>
-          <p>For individuals and organizations with up to 5 employees, production use included.</p>
-          <a class="btn btn-ink" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
-        </div>
-        <div class="price-col">
-          <p class="price-amt">Commercial license</p>
-          <p>For organizations with more than 5 employees.</p>
-          <a class="btn btn-line" href="https://github.com/nikodinovicf/a11y-audit-docs/issues/new?title=Commercial%20license%20request">Request a license</a>
-        </div>
+  <section class="final" aria-labelledby="final-h">
+    <div class="wrap">
+      <h2 id="final-h">Your first audit takes <span class="hl">five minutes</span></h2>
+      <p>Install the extension, open the command palette and run <kbd>A11y: Audit a URL</kbd>. You'll see verified failures and checks for a person on your own page.</p>
+      <div class="cta">
+        <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
+        <a class="more" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit#quick-start-5-minutes-no-login">Read the quick start</a>
       </div>
-      <p class="fine">Licensed under BUSL-1.1. Each version becomes MIT four years after its release. Needs VS Code 1.90 or later and Google Chrome.</p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="ex" aria-labelledby="faq-h">
-    <p class="ex-tag" aria-hidden="true">Questions</p>
-    <div class="ex-body">
-      <h2 id="faq-h">Before you install</h2>
-      <div class="faq">
-        <details><summary>Does it make my site WCAG compliant?</summary><p>No. It finds failures it can prove and shows what a person must check. Conformance needs a manual review, including tests with screen readers.</p></details>
-        <details><summary>Can it audit pages behind Okta, Microsoft Entra ID or another SSO?</summary><p>Yes. You sign in once in a Chrome window, MFA included. The session is reused for every page and kept in VS Code's secret storage. See the <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/sso-setup.md">SSO setup guide</a>.</p></details>
-        <details><summary>Does my data leave my computer?</summary><p>Only to the pages you audit. If you run AI Insights and confirm the estimate, redacted findings go to the AI provider you chose.</p></details>
-        <details><summary>How is it different from axe DevTools or Lighthouse?</summary><p>It uses axe-core for markup rules and adds keyboard, focus and component checks. It audits many pages behind a login, keeps a person's confirmation step, and exports a VPAT. Its accuracy record is public.</p></details>
-        <details><summary>Can the audit change data in the app?</summary><p>The audit only loads the pages you list, unless you script interaction steps. The optional keyboard journey blocks every request that is not GET, HEAD or OPTIONS, and never activates controls named like delete, send, pay or sign out. Use a staging app and a test account anyway.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Close -->
-  <section class="close" aria-labelledby="close-h">
-    <h2 id="close-h">Your first audit takes five minutes.</h2>
-    <p>Install the extension, open the command palette and run:</p>
-    <p class="cmd mono" data-reveal><span class="cmd-prompt" aria-hidden="true">&gt;</span> <span class="cmd-text">A11y: Audit a URL</span></p>
-    <p>You'll see verified failures and checks for a person on your own page.</p>
-    <div class="cta cta-center">
-      <a class="btn btn-ink" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
-      <a class="link-arrow" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit#quick-start-5-minutes-no-login">Quick start</a>
     </div>
   </section>
 </main>
 
-<footer class="colophon">
-  <div class="colophon-in">
-    <p class="mark-name">A11y Audit</p>
+<footer class="foot">
+  <div class="wrap">
+    <section class="statement" aria-labelledby="statement-h">
+      <h2 id="statement-h">Accessibility of this site</h2>
+      <p>This site aims to meet WCAG 2.2 level AA. It was checked with the keyboard alone, at 320 px wide, with the WCAG text-spacing values applied, and in every option of the Display settings. If something here is hard to use, <a href="https://github.com/nikodinovicf/a11y-audit-docs/issues/new?title=Site%20accessibility%3A%20">tell us in an issue</a>.</p>
+    </section>
     <nav aria-label="Footer">
       <ul>
         <li><a href="trust.html">Trust and security</a></li>
@@ -313,7 +260,7 @@
         <li><a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/LICENSE">License (BUSL-1.1)</a></li>
       </ul>
     </nav>
-    <p class="fine">VPAT® is a registered service mark of the Information Technology Industry Council (ITI). A11y Audit is not affiliated with ITI, W3C or Deque. Set in Fraunces and Geist.</p>
+    <p class="small">VPAT® is a registered service mark of the Information Technology Industry Council (ITI). A11y Audit is not affiliated with ITI, W3C or Deque. Set in Atkinson Hyperlegible, designed by the Braille Institute.</p>
   </div>
 </footer>
 </body>

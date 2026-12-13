@@ -1,58 +1,43 @@
-// Scroll choreography for the landing page. Without JS, or with reduced motion, everything is simply shown.
+// Display settings and the highlight sweep. Without JS the page is complete; only the settings are missing.
 (() => {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = document.querySelectorAll('[data-reveal], [data-iris]');
-  const band = document.querySelector('.band');
-  let focusOpen = false;
+  const root = document.documentElement;
+  const KEY = 'a11y-display';
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
 
-  if (still || !('IntersectionObserver' in window)) {
-    targets.forEach(el => el.classList.add('in'));
-    return;
-  }
-
-  // Count a ledger figure up from 0 to its real value; the final text is already in the HTML.
-  const count = el => {
-    const end = Number(el.dataset.count);
-    const t0 = performance.now();
-    const fmt = n => n.toLocaleString('en-US');
-    const tick = now => {
-      const p = Math.min((now - t0) / 1100, 1);
-      el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - p, 4))));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-
-  const io = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      e.target.classList.add('in');
-      e.target.querySelectorAll('[data-count]').forEach(count);
-      io.unobserve(e.target);
+  // Display settings: a disclosure button and three radio groups, saved in this browser.
+  const btn = document.querySelector('.disp-btn');
+  const panel = document.getElementById('display');
+  if (btn && panel) {
+    btn.hidden = false;
+    const form = panel.querySelector('form');
+    const prefs = read();
+    for (const name of ['text', 'theme', 'motion']) {
+      const value = prefs[name] || '';
+      const input = form.querySelector(`input[name="${name}"][value="${value}"]`);
+      if (input) input.checked = true;
     }
-  }, { rootMargin: '0px 0px -18% 0px' });
-  targets.forEach(el => io.observe(el));
-
-  // Keyboard focus must never land on something still hidden or clipped by an animation.
-  addEventListener('focusin', e => {
-    const host = e.target.closest('[data-reveal], [data-iris]');
-    if (host) host.classList.add('in');
-    if (band && band.contains(e.target)) { focusOpen = true; band.style.setProperty('--open', '1'); }
-  });
-
-  // Exhibit F opens like a shutter while it scrolls into view.
-  let queued = false;
-  const shutter = () => {
-    queued = false;
-    if (focusOpen) return;
-    const r = band.getBoundingClientRect();
-    const vh = innerHeight;
-    const p = (vh - r.top) / (vh * 0.6); // 0 when its top meets the bottom edge, 1 at 40 % from the top
-    band.style.setProperty('--open', Math.max(0, Math.min(1, p)).toFixed(3));
-  };
-  if (band) {
-    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(shutter); } }, { passive: true });
-    addEventListener('resize', shutter);
-    shutter();
+    const toggle = open => {
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    };
+    btn.addEventListener('click', () => toggle(panel.hidden));
+    panel.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { toggle(false); btn.focus(); }
+    });
+    form.addEventListener('change', e => {
+      const { name, value } = e.target;
+      const next = read();
+      if (value) { next[name] = value; root.dataset[name] = value; }
+      else { delete next[name]; delete root.dataset[name]; }
+      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (err) { /* private mode: settings last for this page only */ }
+    });
   }
+
+  // Highlights under headings sweep in once they are on screen. Text is never hidden.
+  const marks = document.querySelectorAll('.hl');
+  if (!('IntersectionObserver' in window)) { marks.forEach(m => m.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -15% 0px' });
+  marks.forEach(m => io.observe(m));
 })();

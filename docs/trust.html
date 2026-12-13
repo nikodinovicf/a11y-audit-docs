@@ -5,34 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trust and security: A11y Audit</title>
 <meta name="description" content="What A11y Audit stores, what it sends, and how it handles sign-in sessions, screenshots, AI Insights and client data.">
-<meta name="color-scheme" content="light">
-<link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Apply saved display settings before first paint.
+  try { const p = JSON.parse(localStorage.getItem('a11y-display') || '{}'); for (const k in p) document.documentElement.dataset[k] = p[k]; } catch (e) {}
+  document.documentElement.classList.add('js');
+</script>
 <link rel="stylesheet" href="home.css">
+<script src="home.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to main content</a>
 
-<header class="strip">
-  <div class="strip-in">
-    <a class="mark" href="./"><span class="mark-name">A11y Audit</span><span class="mark-file">File v0.11.1</span></a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="./"><span class="logo-dots" aria-hidden="true">⠁⠼⠁⠁⠽</span> A11y Audit</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="./#verdicts">Verdicts</a></li>
+        <li><a href="./#results">Results</a></li>
         <li><a href="./#accuracy">Accuracy</a></li>
         <li><a href="./#workflow">Workflow</a></li>
         <li><a href="./#price">Price</a></li>
-        <li><a href="./#faq">FAQ</a></li>
         <li><a href="trust.html" aria-current="page">Trust</a></li>
       </ul>
     </nav>
-    <a class="btn btn-ink btn-sm" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install</a>
+    <button class="disp-btn" type="button" aria-expanded="false" aria-controls="display" hidden>Display</button>
+  </div>
+  <div class="display" id="display" hidden>
+    <form class="wrap display-in" aria-label="Display settings">
+      <fieldset>
+        <legend>Text size</legend>
+        <label><input type="radio" name="text" value=""> Default</label>
+        <label><input type="radio" name="text" value="125"> Large</label>
+        <label><input type="radio" name="text" value="150"> Larger</label>
+      </fieldset>
+      <fieldset>
+        <legend>Colours</legend>
+        <label><input type="radio" name="theme" value=""> System</label>
+        <label><input type="radio" name="theme" value="light"> Light</label>
+        <label><input type="radio" name="theme" value="dark"> Dark</label>
+        <label><input type="radio" name="theme" value="contrast"> High contrast</label>
+      </fieldset>
+      <fieldset>
+        <legend>Motion</legend>
+        <label><input type="radio" name="motion" value=""> System</label>
+        <label><input type="radio" name="motion" value="reduce"> None</label>
+      </fieldset>
+      <p class="display-note">Saved in this browser only.</p>
+    </form>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero" aria-labelledby="top-h">
-    <p class="meta">Trust and security · how the extension works today</p>
-    <h1 id="top-h">Trust and security</h1>
+  <section class="page-hero wrap" aria-labelledby="top-h">
+    <h1 id="top-h">Trust and <mark>security</mark></h1>
     <p class="lead">An accessibility audit sees a client's application from the inside. This page says what A11y Audit keeps, what it sends, and what it never does. Each statement describes how the extension works today.</p>
     <dl class="facts">
       <div><dt>Local</dt><dd>Your pages, screenshots and results stay on your computer. A11y Audit sends nothing to its author.</dd></div>
@@ -43,12 +70,11 @@
     </dl>
   </section>
 
-  <section class="ex" aria-labelledby="stored-h">
-    <p class="ex-tag" aria-hidden="true">§ 1 Storage</p>
-    <div class="ex-body">
+  <section class="sec wrap" aria-labelledby="stored-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠁</span> 1</p>
       <h2 id="stored-h">What is stored, and where</h2>
       <div class="scroll" tabindex="0" role="region" aria-labelledby="stored-h">
-        <table class="tbl">
+        <table>
           <thead><tr><th scope="col">Data</th><th scope="col">Where</th><th scope="col">Notes</th></tr></thead>
           <tbody>
             <tr><td>Audit results, page HTML snippets, URLs</td><td><code>.a11y/results/</code> in your open folder</td><td>A11y Audit writes a <code>.gitignore</code> containing <code>*</code> into <code>.a11y/</code>, so none of it is committed by accident.</td></tr>
@@ -60,12 +86,10 @@
           </tbody>
         </table>
       </div>
-    </div>
   </section>
 
-  <section class="ex" aria-labelledby="sent-h">
-    <p class="ex-tag" aria-hidden="true">§ 2 Network</p>
-    <div class="ex-body">
+  <section class="sec wrap" aria-labelledby="sent-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠃</span> 2</p>
       <h2 id="sent-h">What is sent, and to whom</h2>
       <ul class="bul">
         <li><strong>To the pages you list:</strong> Chrome loads them, as a browser does. Nothing else reaches them unless you script interaction steps.</li>
@@ -73,12 +97,10 @@
         <li><strong>To Claude, only when you use A11y Audit in Claude Code:</strong> what its tools return, see below.</li>
         <li><strong>To the author of A11y Audit:</strong> nothing. The extension has no telemetry and no analytics.</li>
       </ul>
-    </div>
   </section>
 
-  <section class="ex" aria-labelledby="sso-h">
-    <p class="ex-tag" aria-hidden="true">§ 3 Sessions</p>
-    <div class="ex-body">
+  <section class="sec wrap" aria-labelledby="sso-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠉</span> 3</p>
       <h2 id="sso-h">Sign-in sessions (SSO)</h2>
       <ul class="bul">
         <li>You log in yourself, in a visible Chrome window, MFA included. A11y Audit never sees or stores your password.</li>
@@ -88,12 +110,10 @@
         <li>On Linux without a keyring, VS Code falls back to weaker storage and warns you. Install a keyring before you log in to a client's app.</li>
         <li>Ask the client for a dedicated test account, ideally on staging, with the lowest privileges that still reach every page.</li>
       </ul>
-    </div>
   </section>
 
-  <section class="ex" aria-labelledby="shots-h">
-    <p class="ex-tag" aria-hidden="true">§ 4 Screenshots</p>
-    <div class="ex-body">
+  <section class="sec wrap" aria-labelledby="shots-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠙</span> 4</p>
       <h2 id="shots-h">Screenshots</h2>
       <ul class="bul">
         <li>Screenshots are taken only with deeper checks on (an <code>"audit"</code> block in the config, or the focus walk).</li>
@@ -101,12 +121,10 @@
         <li>They stay in the git-ignored <code>.a11y/</code> folder. They leave your computer only if you send them, for example in a shareable report, which embeds them in one file and warns you before it is written.</li>
         <li>AI Insights never sends a screenshot. In Claude Code, the evidence of one finding includes its screenshot, so Claude sees it (see below).</li>
       </ul>
-    </div>
   </section>
 
-  <section class="ex" aria-labelledby="ai-h">
-    <p class="ex-tag" aria-hidden="true">§ 5 AI Insights</p>
-    <div class="ex-body">
+  <section class="sec wrap" aria-labelledby="ai-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠑</span> 5</p>
       <h2 id="ai-h">AI Insights</h2>
       <ul class="bul">
         <li>Off until you run <strong>Generate AI Insights</strong> and confirm the token and cost estimate.</li>
@@ -117,13 +135,11 @@
         <li>AI Insights are advisory. They never change a result, a severity or a rating. Page text is passed to the model as untrusted data.</li>
         <li>Redaction is pattern-based and catches the common forms, not every possible secret. If client data must not leave your computer, do not use AI Insights for that client.</li>
       </ul>
-      <p><a class="link-arrow" href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/ai-insights.md#what-is-sent-and-what-never-is">The full list of what is sent and removed</a></p>
-    </div>
+      <p><a class="more" href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/ai-insights.md#what-is-sent-and-what-never-is">The full list of what is sent and removed</a></p>
   </section>
 
-  <section class="ex" aria-labelledby="claude-h">
-    <p class="ex-tag" aria-hidden="true">§ 6 Claude Code</p>
-    <div class="ex-body">
+  <section class="sec wrap" aria-labelledby="claude-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠋</span> 6</p>
       <h2 id="claude-h">A11y Audit in Claude Code</h2>
       <ul class="bul">
         <li>The audit runs on your computer, in a local server Claude Code starts. Claude sees only what its tools return: counts, findings with their HTML snippet and measured facts, and, when it asks for the evidence of one finding, its screenshot. That reaches Anthropic under your Claude plan and its terms.</li>
@@ -133,13 +149,11 @@
         <li>Claude Code asks you before every tool that writes a decision, a rating, a sign-off or the VPAT, and before every audit. Do not pre-approve those tools: the question is where you confirm.</li>
         <li>The saved results in <code>.a11y/</code> hold page text without these marks and without masking. Keep Claude's own file tools out with <code>"deny": ["Read(./.a11y/**)"]</code> in the project's <code>.claude/settings.json</code>.</li>
       </ul>
-      <p><a class="link-arrow" href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/claude-code.md#what-the-server-protects">What the server protects</a></p>
-    </div>
+      <p><a class="more" href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/claude-code.md#what-the-server-protects">What the server protects</a></p>
   </section>
 
-  <section class="ex" aria-labelledby="kbd-h">
-    <p class="ex-tag" aria-hidden="true">§ 7 On the page</p>
-    <div class="ex-body">
+  <section class="sec wrap" aria-labelledby="kbd-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠛</span> 7</p>
       <h2 id="kbd-h">What the audit does on a page</h2>
       <ul class="bul">
         <li>By default it only loads the pages you list and reads them. It clicks, types or submits nothing.</li>
@@ -147,46 +161,43 @@
         <li>The optional keyboard journey presses Enter and Space on custom controls. While it runs, every request that is not GET, HEAD or OPTIONS is blocked, and so is navigation to other sites. It never activates controls named like delete, remove, send, submit, pay, buy, save, sign out or unsubscribe, links to logout or delete URLs, or anything you list in <code>noActivate</code>. Blocked requests are listed in the results.</li>
         <li>It is still the logged-in user's session. Prefer a staging app and a test account, and turn the journey off for pages where you are unsure.</li>
       </ul>
-    </div>
   </section>
 
-  <section class="ex" aria-labelledby="client-h">
-    <p class="ex-tag" aria-hidden="true">§ 8 Client data</p>
-    <div class="ex-body">
+  <section class="sec wrap" aria-labelledby="client-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠓</span> 8</p>
       <h2 id="client-h">Client URLs and configuration</h2>
       <ul class="bul">
         <li>Client URLs live in <code>a11y.config.json</code> and the results in your folder. A11y Audit has no server, account or cloud storage that could hold them.</li>
         <li>The config runs only in workspaces you trust in VS Code, because it opens URLs and can read <code>A11Y_*</code> environment variables.</li>
         <li><strong>Copy Diagnostics</strong>, for bug reports, replaces URLs, host names and paths with placeholders. Read it before you paste it into an issue.</li>
       </ul>
-    </div>
   </section>
 
-  <section class="band" aria-labelledby="report-h">
-    <div class="band-in">
-      <p class="ex-tag" aria-hidden="true">§ 9 Disclosure</p>
-      <div class="ex-body">
+  <section class="wrap" aria-labelledby="report-h">
+    <div class="disclose">
         <h2 id="report-h">Reporting a security problem</h2>
-        <p class="band-p">Do not open a public issue. Open the <a href="https://github.com/nikodinovicf/a11y-audit-docs/security">Security tab of the a11y-audit-docs repository</a> and choose <strong>Report a vulnerability</strong>. You get an answer within 7 days. Once a fix is released, the advisory is published and the reporter is credited, unless they prefer otherwise. Use test data only; never include real credentials, sessions or client screenshots. Details: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/SECURITY.md">SECURITY.md</a>.</p>
-        <p class="band-p band-fine">Only the latest release gets security fixes.</p>
+        <p>Do not open a public issue. Open the <a href="https://github.com/nikodinovicf/a11y-audit-docs/security">Security tab of the a11y-audit-docs repository</a> and choose <strong>Report a vulnerability</strong>. You get an answer within 7 days. Once a fix is released, the advisory is published and the reporter is credited, unless they prefer otherwise. Use test data only; never include real credentials, sessions or client screenshots. Details: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+        <p class="small">Only the latest release gets security fixes.</p>
       </div>
-    </div>
   </section>
 </main>
 
-<footer class="colophon">
-  <div class="colophon-in">
-    <p class="mark-name">A11y Audit</p>
+<footer class="foot">
+  <div class="wrap">
+    <section class="statement" aria-labelledby="statement-h">
+      <h2 id="statement-h">Accessibility of this site</h2>
+      <p>This site aims to meet WCAG 2.2 level AA. It was checked with the keyboard alone, at 320 px wide, with the WCAG text-spacing values applied, and in every option of the Display settings. If something here is hard to use, <a href="https://github.com/nikodinovicf/a11y-audit-docs/issues/new?title=Site%20accessibility%3A%20">tell us in an issue</a>.</p>
+    </section>
     <nav aria-label="Footer">
       <ul>
-        <li><a href="./">Home</a></li>
+        <li><a href="trust.html">Trust and security</a></li>
         <li><a href="https://github.com/nikodinovicf/a11y-audit-docs">Documentation</a></li>
         <li><a href="https://github.com/nikodinovicf/a11y-audit-docs/issues">Feedback</a></li>
         <li><a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/SECURITY.md">Report a security problem</a></li>
         <li><a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/LICENSE">License (BUSL-1.1)</a></li>
       </ul>
     </nav>
-    <p class="fine">VPAT® is a registered service mark of the Information Technology Industry Council (ITI). A11y Audit is not affiliated with ITI, W3C or Deque. Set in Fraunces and Geist.</p>
+    <p class="small">VPAT® is a registered service mark of the Information Technology Industry Council (ITI). A11y Audit is not affiliated with ITI, W3C or Deque. Set in Atkinson Hyperlegible, designed by the Braille Institute.</p>
   </div>
 </footer>
 </body>
