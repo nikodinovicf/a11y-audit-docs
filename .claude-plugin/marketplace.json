@@ -1,0 +1,14 @@
+{
+  "name": "a11y-audit",
+  "description": "A11y Audit for Claude Code: WCAG 2.2 A/AA audits with verified failures only.",
+  "owner": {
+    "name": "nikodinovicf"
+  },
+  "plugins": [
+    {
+      "name": "a11y-audit",
+      "source": "./a11y-audit",
+      "description": "WCAG 2.2 A/AA audits in Claude Code: audit pages, explain findings with evidence, fix with your approval, recheck, export reports."
+    }
+  ]
+}

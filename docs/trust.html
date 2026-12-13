@@ -50,7 +50,7 @@
             <tr><td>Reports, VPAT, remediation plan</td><td><code>.a11y/reports/</code></td><td>Written only when you export.</td></tr>
             <tr><td>Checklist answers and sign-off</td><td><code>a11y-evaluation.json</code> in the folder</td><td>Your ratings and evidence notes; safe to commit.</td></tr>
             <tr><td>Page list and settings</td><td><code>a11y.config.json</code> in the folder</td><td>Lives in your repository, like any other project file.</td></tr>
-            <tr><td>Sign-in session, AI API keys</td><td>VS Code secret storage (OS keychain)</td><td>See below.</td></tr>
+            <tr><td>Sign-in session, AI API keys</td><td>VS Code secret storage (OS keychain)</td><td>See below. In Claude Code, the session is kept in the server's memory only and is gone when it stops.</td></tr>
           </tbody>
         </table>
       </div>
@@ -63,6 +63,7 @@
       <ul>
         <li><strong>To the pages you list:</strong> Chrome loads them, as a browser does. Nothing else reaches them unless you script interaction steps.</li>
         <li><strong>To an AI provider, only when you run AI Insights and confirm the estimate:</strong> redacted findings, see below.</li>
+        <li><strong>To Claude, only when you use A11y Audit in Claude Code:</strong> what its tools return, see below.</li>
         <li><strong>To the author of A11y Audit:</strong> nothing. The extension has no telemetry and no analytics.</li>
       </ul>
     </div>
@@ -89,7 +90,7 @@
         <li>Screenshots are taken only with deeper checks on (an <code>"audit"</code> block in the config, or the focus walk).</li>
         <li>Inputs, text areas, selects and editable areas are masked in every saved screenshot, so typed values do not appear.</li>
         <li>They stay in the git-ignored <code>.a11y/</code> folder. They leave your computer only if you send them, for example in a shareable report, which embeds them in one file and warns you before it is written.</li>
-        <li>Screenshots are never sent to an AI provider.</li>
+        <li>AI Insights never sends a screenshot. In Claude Code, the evidence of one finding includes its screenshot, so Claude sees it (see below).</li>
       </ul>
     </div>
   </section>
@@ -110,7 +111,22 @@
     </div>
   </section>
 
-  <section aria-labelledby="kbd-h">
+  <section aria-labelledby="claude-h">
+    <div class="wrap">
+      <h2 id="claude-h">A11y Audit in Claude Code</h2>
+      <ul>
+        <li>The audit runs on your computer, in a local server Claude Code starts. Claude sees only what its tools return: counts, findings with their HTML snippet and measured facts, and, when it asks for the evidence of one finding, its screenshot. That reaches Anthropic under your Claude plan and its terms.</li>
+        <li>Page text is marked as untrusted page content, so a page that tells Claude what to do is reported, not obeyed.</li>
+        <li>Secrets are removed from everything the tools return: your <code>A11Y_*</code> values, tokens, cookies and passwords in URLs. Your <code>A11Y_*</code> values are typed only into sites you list yourself in <code>A11Y_SECRET_ORIGINS</code>; a request from Claude cannot add one.</li>
+        <li>The sign-in session stays in the server's memory. It is never written to a file and never shown to Claude.</li>
+        <li>Claude Code asks you before every tool that writes a decision, a rating, a sign-off or the VPAT, and before every audit. Do not pre-approve those tools: the question is where you confirm.</li>
+        <li>The saved results in <code>.a11y/</code> hold page text without these marks and without masking. Keep Claude's own file tools out with <code>"deny": ["Read(./.a11y/**)"]</code> in the project's <code>.claude/settings.json</code>.</li>
+      </ul>
+      <p><a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/claude-code.md#what-the-server-protects">What the server protects</a></p>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="kbd-h">
     <div class="wrap">
       <h2 id="kbd-h">What the audit does on a page</h2>
       <ul>
@@ -122,7 +138,7 @@
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="client-h">
+  <section aria-labelledby="client-h">
     <div class="wrap">
       <h2 id="client-h">Client URLs and configuration</h2>
       <ul>
@@ -133,7 +149,7 @@
     </div>
   </section>
 
-  <section aria-labelledby="report-h">
+  <section class="alt" aria-labelledby="report-h">
     <div class="wrap">
       <h2 id="report-h">Reporting a security problem</h2>
       <p>Do not open a public issue. Open the <a href="https://github.com/nikodinovicf/a11y-audit-docs/security">Security tab of the a11y-audit-docs repository</a> and choose <strong>Report a vulnerability</strong>. You get an answer within 7 days. Once a fix is released, the advisory is published and the reporter is credited, unless they prefer otherwise. Use test data only; never include real credentials, sessions or client screenshots. Details: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/SECURITY.md">SECURITY.md</a>.</p>

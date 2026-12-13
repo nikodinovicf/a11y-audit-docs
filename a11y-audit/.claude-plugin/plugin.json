@@ -1,0 +1,10 @@
+{
+  "name": "a11y-audit",
+  "displayName": "A11y Audit",
+  "version": "0.11.1",
+  "description": "WCAG 2.2 A/AA audits in Claude Code: audit pages, explain findings with evidence, fix with your approval, recheck, export reports. Only verified failures are reported as violations.",
+  "author": { "name": "nikodinovicf" },
+  "homepage": "https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/claude-code.md",
+  "license": "BUSL-1.1",
+  "keywords": ["accessibility", "a11y", "wcag", "audit", "vpat"]
+}

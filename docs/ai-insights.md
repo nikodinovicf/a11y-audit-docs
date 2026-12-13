@@ -49,6 +49,16 @@ All `a11y.ai.*` settings are application-scoped: they live in your user settings
 
 **A11y: Clear AI API Keys** deletes the keys for both providers.
 
+## In Claude Code
+
+In Claude Code, `/a11y-audit:generate-ai-insights` needs no provider, model or key: Claude writes
+the insights in the conversation. It gets the same requests a paid provider gets (the same
+redacted evidence, never screenshots), and each answer is checked by the same schema and policy.
+Only evidence that was sent may be cited, and a code fix only when `allowCodeFixSuggestions` is
+true. An answer that fails a check fails its clusters, as here. The run is saved to `.a11y/ai`
+with the provider `claude-code`, so the report and the remediation tracker show it in VS Code
+too. See [claude-code.md](claude-code.md).
+
 ## GitHub Copilot
 
 With a GitHub Copilot plan you can use AI Insights without an API key. Requests go through the VS Code Language Model API (`vscode.lm`) to the models your Copilot plan offers.

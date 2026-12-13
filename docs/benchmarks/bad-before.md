@@ -1,10 +1,11 @@
-# Recall on the W3C BAD "before" pages (2026-12-05)
+# Recall on the W3C BAD "before" pages (2026-12-12)
 
 Summary and other benchmarks: [../BENCHMARKS.md](../BENCHMARKS.md).
 
 Source of truth: W3C's annotated "before" pages (`/WAI/demos/bad/before/annotated/*.html`, 35 notes)
-and the per-page conformance reports (`/before/reports/*.html`). Audit: A11y Audit main (`d656bba`),
-live www.w3.org, 4 pages, desktop, every check on; once with `judgementPrompts` off (default) and
+and the per-page conformance reports (`/before/reports/*.html`). Audit: A11y Audit `main` at `f04b58f`
+(2026-12-12; first run 2026-12-05 at `d656bba`), the pages pinned in `scripts/bad-manifest.json`
+(`npm run test:bad -- --dump <file>`, and `--judge` for prompts on), 4 pages, desktop, every check on; once with `judgementPrompts` off (default) and
 once on. Every row was matched by hand to the element in the audit result.
 
 V = violation, R = review, M = missed. Out of scope: AAA or advisory only.
@@ -21,9 +22,9 @@ V = violation, R = review, M = missed. Out of scope: AAA or advisory only.
 | home | 06 | Reading sequence not meaningful (layout columns) | 1.3.1 1.3.2 | M | M | |
 | home | 07 | Image link with empty alt | 2.4.4 4.1.2 F89 | V | V | axe link-name |
 | home | 08 | Decorative bullet with alt="bullet" | 1.1.1 F39 | M | R | image-name-descriptive |
-| home | 09 | List not marked up as a list | 1.3.1 F2 | M | M | |
+| home | 09 | List not marked up as a list | 1.3.1 F2 | R | R | list-not-marked |
 | home | 10 | Image with wrong alt | 1.1.1 F30 | M | R | image-name-descriptive |
-| news | 01 | Heading not marked up (font element) | 1.3.1 F2 | M | M | |
+| news | 01 | Heading not marked up (font element) | 1.3.1 F2 | R | R | heading-not-marked |
 | news | 02 | Font hard to read | 1.4.8 (AAA) | out | out | |
 | news | 03 | Columns too close | 1.4.8 (AAA) | out | out | |
 | news | 04 | Reading sequence not meaningful | 1.3.2 | M | M | |
@@ -37,10 +38,10 @@ V = violation, R = review, M = missed. Out of scope: AAA or advisory only.
 | tickets | 02 | Table column headings not marked up | 1.3.1 F2 F43 | M | M | |
 | tickets | 03 | CSS used for meaning | 1.3.1 F2 | M | M | |
 | tickets | 04 | Image of text with wrong alt | 1.1.1 1.4.5 F30 | M | R | image-name-descriptive |
-| tickets | 05 | Data table without caption or headers | 1.3.1 | M | M | |
+| tickets | 05 | Data table without caption or headers | 1.3.1 | R | R | table-no-headers |
 | tickets | 06 | Contrast #41545D on #A9B8BF | 1.4.3 | V | V | axe color-contrast |
 | tickets | 07 | Abbreviations not expanded | 3.1.4 (AAA) | out | out | |
-| tickets | 08 | Heading and list not marked up | 1.3.1 F88 | M | M | |
+| tickets | 08 | Heading and list not marked up | 1.3.1 F88 | R | R | heading-not-marked, list-not-marked |
 | survey | 01 | Instructions needed to fill the form are missing | 3.3.2 | M | M | |
 | survey | 02 | Radio buttons not grouped | 1.3.1 3.3.2 | R | R | component-group-label |
 | survey | 03 | Radio button not associated with its label | 3.3.2 | V | V | axe label |
@@ -54,8 +55,8 @@ In scope (A/AA): 30.
 | | Default | Prompts on |
 |---|---|---|
 | Violation | 6 (20 %) | 6 (20 %) |
-| Review | 3 (10 %) | 10 (33 %) |
-| Missed | 21 (70 %) | 14 (47 %) |
+| Review | 7 (23 %) | 14 (47 %) |
+| Missed | 17 (57 %) | 10 (33 %) |
 | False positives | 0 | 0 |
 
 Every violation is axe's. Prompts on adds 338 review elements over the 4 pages (link-purpose 174,
@@ -90,3 +91,10 @@ image-of-text 121) to cover 7 more barriers.
    order from the element boxes.
 5. **Judgement prompts work but cost:** +7 barriers covered as review, +338 review elements. They
    need "review a finding once" (`PLAN-NEXT-RELEASE.md` section 1) before they can be on by default.
+
+Changes since 2026-12-05: four notes moved from missed to review, from the rules added in PR #40
+(`heading-not-marked`, `list-not-marked`, `table-no-headers`). Three findings sit near a note but are
+not counted, because they are about another element or another problem: `visual-order-differs` on
+news (the "Return To Sender" text, not the "Your Shout" section of note 04), `table-irregular` on
+survey (the newsletter table, about structure, not the reading order of note 06), and
+`color-contrast` on the tickets table of note 02 (that is note 06).

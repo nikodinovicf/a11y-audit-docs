@@ -7,10 +7,12 @@ This repository holds the documentation and is the place for feedback. The sourc
 ## Install
 
 - **Extension:** search for **A11y Audit** in the VS Code Extensions view, or install it from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit).
+- **Claude Code plugin:** `claude plugin marketplace add nikodinovicf/a11y-audit-docs`, then `claude plugin install a11y-audit@a11y-audit`. It needs Node.js 20 or later and Google Chrome. See [docs/claude-code.md](docs/claude-code.md).
 - **Playwright e2e helper:** `npm install -D @nikodinovicf/a11y-audit`. See [docs/e2e.md](docs/e2e.md).
 
 ## Documentation
 
+- [A11y Audit in Claude Code](docs/claude-code.md)
 - [AI Insights (advisory)](docs/ai-insights.md)
 - [Remediation Tracker](docs/remediation-coach.md)
 - [Accessibility checks in Playwright e2e tests](docs/e2e.md)
