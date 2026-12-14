@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A11y Audit: accessibility audits you can defend</title>
-<meta name="description" content="A VS Code extension that audits live pages, including pages behind SSO, against WCAG 2.2 A/AA. It reports a failure only when it is certain, gives everything else to a person, and builds the VPAT 2.5 from what that person confirmed.">
+<meta name="description" content="A VS Code extension and Claude Code plugin that audits live pages, including pages behind SSO, against WCAG 2.2 A/AA. It reports a failure only when it is certain, gives everything else to a person, and builds the VPAT 2.5 from what that person confirmed.">
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -26,6 +26,7 @@
         <li><a href="#results">Results</a></li>
         <li><a href="#accuracy">Accuracy</a></li>
         <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#claude-code">Claude Code</a></li>
         <li><a href="#price">Price</a></li>
         <li><a href="trust.html">Trust</a></li>
       </ul>
@@ -60,11 +61,12 @@
 <main id="main">
   <section class="hero wrap" aria-labelledby="hero-h">
     <div class="hero-text">
-      <p class="kicker">VS Code extension for WCAG 2.2 A/AA, Section 508 and EN 301 549</p>
+      <p class="kicker">VS Code extension and Claude Code plugin for WCAG 2.2 A/AA, Section 508 and EN 301 549</p>
       <h1 id="hero-h">Accessibility audits <mark>you can defend.</mark></h1>
-      <p class="lead">A11y Audit checks live pages from inside VS Code, including pages behind single sign-on. It reports a failure only when the evidence is certain. Everything else goes to a person with the steps to check it, and the VPAT is built from what that person confirmed.</p>
+      <p class="lead">A11y Audit checks live pages from inside VS Code or Claude Code, including pages behind single sign-on. It reports a failure only when the evidence is certain. Everything else goes to a person with the steps to check it, and the VPAT is built from what that person confirmed.</p>
       <div class="cta">
         <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
+        <a class="btn" href="#claude-code">Add to Claude Code</a>
         <a class="more" href="#accuracy">See the accuracy record</a>
       </div>
       <p class="small">Free for individuals and organizations with up to 5 employees. Runs locally in your own Google Chrome.</p>
@@ -161,8 +163,41 @@
     </ol>
   </section>
 
-  <section id="checks" class="sec wrap" aria-labelledby="checks-h">
+  <section id="claude-code" class="sec wrap" aria-labelledby="claude-code-h">
     <p class="sec-n" aria-hidden="true"><span class="br">⠼⠙</span> 4</p>
+    <h2 id="claude-code-h">VS Code or Claude Code: <span class="hl">the same audit</span></h2>
+    <p class="intro">Both run the same audit engine on your computer, in your own Chrome. They write the same <code>.a11y/</code> folder and give the same results.</p>
+    <div class="ways">
+      <div class="way">
+        <h3>VS Code extension</h3>
+        <dl>
+          <div><dt>Install</dt><dd>Search <strong>A11y Audit</strong> in the Extensions view, or run <code>code --install-extension nikodinovicf.a11y-audit</code></dd></div>
+          <div><dt>You work in</dt><dd>The Command Palette, the results tree and the checklist panel</dd></div>
+          <div><dt>Fixes</dt><dd>You edit the code</dd></div>
+          <div><dt>Decisions and VPAT</dt><dd>The checklist, with your sign-off</dd></div>
+          <div><dt>AI Insights</dt><dd>Your Anthropic or OpenAI key, or GitHub Copilot</dd></div>
+          <div><dt>Needs</dt><dd>VS Code 1.90 or later and Google Chrome</dd></div>
+        </dl>
+        <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
+      </div>
+      <div class="way">
+        <h3>Claude Code plugin</h3>
+        <dl>
+          <div><dt>Install</dt><dd>Run <code>claude plugin marketplace add nikodinovicf/a11y-audit-docs</code>, then <code>claude plugin install a11y-audit@a11y-audit</code></dd></div>
+          <div><dt>You work in</dt><dd>Slash commands, such as <code>/a11y-audit:run-audit</code>, or a plain request such as “audit https://example.com/”</dd></div>
+          <div><dt>Fixes</dt><dd>Claude finds each failing element in your code, proposes the smallest fix, asks before every edit, then rechecks</dd></div>
+          <div><dt>Decisions and VPAT</dt><dd><code>/a11y-audit:a11y-review</code> goes through each open decision with you, then exports the VPAT</dd></div>
+          <div><dt>AI Insights</dt><dd>Claude writes them, with no API key</dd></div>
+          <div><dt>Needs</dt><dd>Claude Code, Node.js 20 or later and Google Chrome</dd></div>
+        </dl>
+        <a class="btn" href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/claude-code.md">Set up the Claude Code plugin</a>
+      </div>
+    </div>
+    <p class="note"><strong>The same rule in Claude Code.</strong> A failure is reported only when the evidence is certain. Claude's judgment is never a failure, and every decision, rating, sign-off and VPAT waits for your confirmation.</p>
+  </section>
+
+  <section id="checks" class="sec wrap" aria-labelledby="checks-h">
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠑</span> 5</p>
     <h2 id="checks-h">What it checks, <span class="hl">what you get</span></h2>
     <dl class="spec">
       <div><dt>Sign-in</dt><dd>Okta, Microsoft Entra ID, Google, Auth0, OneLogin, Ping and your own identity provider. The session is kept in VS Code's secret storage.</dd></div>
@@ -171,13 +206,12 @@
       <div><dt>Markup rules</dt><dd>axe-core, with every rule's accuracy on record.</dd></div>
       <div><dt>Checklist</dt><dd>WCAG 2.2, Section 508 and EN 301 549 with test steps per criterion. It never suggests “Supports”.</dd></div>
       <div><dt>Exports</dt><dd>VPAT 2.5Rev (INT) as HTML and JSON, HTML report, remediation plan, CSV for Jira, remediation tracker.</dd></div>
-      <div><dt>Claude Code</dt><dd>The same audit as a plugin: every command as a slash command, findings explained with their evidence, fixes applied only with your approval of each edit, then a recheck. <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/claude-code.md">Set up the plugin</a></dd></div>
       <div><dt>AI Insights (optional)</dt><dd>Explanations of findings with your own Anthropic or OpenAI key, or GitHub Copilot. Advisory only: they never change a result.</dd></div>
     </dl>
   </section>
 
   <section id="limits" class="sec wrap" aria-labelledby="limits-h">
-    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠑</span> 5</p>
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠋</span> 6</p>
     <h2 id="limits-h">Where the <span class="hl">tool stops</span></h2>
     <table class="limits">
       <caption class="visually-hidden">What A11y Audit is and is not</caption>
@@ -192,25 +226,29 @@
   </section>
 
   <section id="data" class="sec wrap" aria-labelledby="data-h">
-    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠋</span> 6</p>
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠛</span> 7</p>
     <h2 id="data-h">Your clients' data <span class="hl">stays with you</span></h2>
     <ul class="ticks">
-      <li>Pages, screenshots and results stay on your computer. The extension has no telemetry.</li>
+      <li>Pages, screenshots and results stay on your computer. A11y Audit has no telemetry.</li>
       <li>Your sign-in session lives in VS Code's secret storage, never in a file or a log.</li>
       <li>AI Insights stay off until you run them. Then only redacted findings go to the provider you chose.</li>
+      <li>In Claude Code, the sign-in session stays in the local server's memory. Claude sees only what the tools return, with secrets removed and page text marked as untrusted.</li>
       <li>The keyboard journey blocks every request that is not GET, HEAD or OPTIONS, and never presses controls like delete, pay or sign out.</li>
     </ul>
     <p><a class="more" href="trust.html">Read the trust and security details</a></p>
   </section>
 
   <section id="price" class="sec wrap" aria-labelledby="price-h">
-    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠛</span> 7</p>
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠓</span> 8</p>
     <h2 id="price-h"><span class="hl">Price</span></h2>
     <div class="plans">
       <div class="plan">
         <h3>Free</h3>
         <p>For individuals and organizations with up to 5 employees, production use included.</p>
-        <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
+        <div class="cta">
+          <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
+          <a class="btn btn-2" href="#claude-code">Add to Claude Code</a>
+        </div>
       </div>
       <div class="plan">
         <h3>Commercial license</h3>
@@ -218,11 +256,11 @@
         <a class="btn btn-2" href="https://github.com/nikodinovicf/a11y-audit-docs/issues/new?title=Commercial%20license%20request">Request a license</a>
       </div>
     </div>
-    <p class="small">Licensed under BUSL-1.1. Each version becomes MIT four years after its release. Needs VS Code 1.90 or later and Google Chrome.</p>
+    <p class="small">Licensed under BUSL-1.1. Each version becomes MIT four years after its release. The extension needs VS Code 1.90 or later and Google Chrome; the Claude Code plugin needs Claude Code, Node.js 20 or later and Google Chrome.</p>
   </section>
 
   <section id="faq" class="sec wrap" aria-labelledby="faq-h">
-    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠓</span> 8</p>
+    <p class="sec-n" aria-hidden="true"><span class="br">⠼⠊</span> 9</p>
     <h2 id="faq-h">Questions <span class="hl">before you install</span></h2>
     <div class="faq">
       <details><summary>Does it make my site WCAG compliant?</summary><p>No. It finds failures it can prove and shows what a person must check. Conformance needs a manual review, including tests with screen readers.</p></details>
@@ -236,9 +274,10 @@
   <section class="final" aria-labelledby="final-h">
     <div class="wrap">
       <h2 id="final-h">Your first audit takes <span class="hl">five minutes</span></h2>
-      <p>Install the extension, open the command palette and run <kbd>A11y: Audit a URL</kbd>. You'll see verified failures and checks for a person on your own page.</p>
+      <p>In VS Code, run <kbd>A11y: Audit a URL</kbd> from the command palette. In Claude Code, ask “audit” and your page's address. You'll see verified failures and checks for a person on your own page.</p>
       <div class="cta">
         <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit">Install for VS Code</a>
+        <a class="btn" href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/claude-code.md">Add to Claude Code</a>
         <a class="more" href="https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit#quick-start-5-minutes-no-login">Read the quick start</a>
       </div>
     </div>

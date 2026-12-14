@@ -1,6 +1,6 @@
 # A11y Audit: documentation and feedback
 
-[A11y Audit](https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit) is a VS Code extension that audits live web pages, including pages behind SSO, against WCAG 2.2 Level A and AA. It runs axe-core in your own Google Chrome, shows the findings in VS Code, and walks you from automated results through a manual checklist to a VPAT® 2.5 Accessibility Conformance Report and a remediation plan.
+[A11y Audit](https://nikodinovicf.github.io/a11y-audit-docs/) audits live web pages, including pages behind SSO, against WCAG 2.2 Level A and AA, as a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=nikodinovicf.a11y-audit) or a [Claude Code plugin](docs/claude-code.md). It runs axe-core in your own Google Chrome and walks you from automated results through a manual checklist to a VPAT® 2.5 Accessibility Conformance Report and a remediation plan.
 
 This repository holds the documentation and is the place for feedback. The source code is not public.
 
