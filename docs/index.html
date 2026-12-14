@@ -27,6 +27,7 @@
         <li><a href="#accuracy">Accuracy</a></li>
         <li><a href="#workflow">Workflow</a></li>
         <li><a href="#claude-code">Claude Code</a></li>
+        <li><a href="#checks">Checks</a></li>
         <li><a href="#price">Price</a></li>
         <li><a href="trust.html">Trust</a></li>
       </ul>
@@ -121,13 +122,13 @@
       <thead><tr><th scope="col">Result</th><th scope="col">What was measured</th></tr></thead>
       <tbody>
         <tr><th scope="row">87 of 87</th><td>W3C ACT Rules implemented, with 0 false positives on their 1,211 test cases.</td></tr>
-        <tr><th scope="row">1,228 of 1,228</th><td>Reported failures correct on 89 real pages of 60 public sites, each reviewed by hand.</td></tr>
+        <tr><th scope="row">1,228 of 1,228</th><td>Reported failures correct on 89 real pages of 60 public sites, each reviewed by hand. Behind a login, on 24 pages of 4 apps (Grafana through Keycloak SSO, Gitea, and the Keycloak account and admin consoles): 79 login violations, 79 correct.</td></tr>
         <tr><th scope="row">68 %</th><td>Of the 142 barriers in the GOV.UK tool audit found, 29 as verified failures. The best of the 13 tools GOV.UK tested in 2017 found 50 %, counting manual-check flags.</td></tr>
-        <tr><th scope="row">32 of 37</th><td>Approved W3C ACT rules consistent, scored the way the <a href="https://www.w3.org/WAI/standards-guidelines/act/implementations/">W3C implementations page</a> scores a tool. axe-core: 30.</td></tr>
+        <tr><th scope="row">32 of 37</th><td>Approved W3C ACT rules consistent, scored the way the <a href="https://www.w3.org/WAI/standards-guidelines/act/implementations/">W3C implementations page</a> scores a tool. axe-core: 30. The <a href="act/earl.json">EARL report</a> is public, and W3C has been asked to list it.</td></tr>
         <tr><th scope="row">19 of 55</th><td>WCAG 2.2 A/AA criteria that can get a verified failure. On 33 more, the tool collects facts for a person.</td></tr>
       </tbody>
     </table>
-    <p class="small">Method, rule list and every decision: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/ACCURACY.md">the accuracy record</a>. Recall and the GOV.UK comparison, with its limits: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/BENCHMARKS.md#govuk-gds-accessibility-tool-audit">the benchmarks</a>.</p>
+    <p class="small">Method, rule list and every decision: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/ACCURACY.md">the accuracy record</a>. Recall and the GOV.UK comparison, with its limits: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/BENCHMARKS.md#govuk-gds-accessibility-tool-audit">the benchmarks</a>. What is found and missed for each criterion: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/benchmarks/recall-by-criterion.md">recall per criterion</a>. Every check beyond axe-core: <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/RULES.md">the rule list</a>.</p>
 
     <h3 class="sub-h">Made for the person who signs the report</h3>
     <ul class="roles">
@@ -200,13 +201,18 @@
     <p class="sec-n" aria-hidden="true"><span class="br">⠼⠑</span> 5</p>
     <h2 id="checks-h">What it checks, <span class="hl">what you get</span></h2>
     <dl class="spec">
-      <div><dt>Sign-in</dt><dd>Okta, Microsoft Entra ID, Google, Auth0, OneLogin, Ping and your own identity provider. The session is kept in VS Code's secret storage.</dd></div>
-      <div><dt>Keyboard and focus</dt><dd>Tab order, keyboard traps, Enter and Space on custom controls, arrow keys in widgets, and focus visibility measured pixel by pixel.</dd></div>
-      <div><dt>Screen-reader evidence</dt><dd>The roles, names and states Chrome gives assistive technology, plus live regions, status messages and component behaviour.</dd></div>
-      <div><dt>Markup rules</dt><dd>axe-core, with every rule's accuracy on record.</dd></div>
-      <div><dt>Checklist</dt><dd>WCAG 2.2, Section 508 and EN 301 549 with test steps per criterion. It never suggests “Supports”.</dd></div>
-      <div><dt>Exports</dt><dd>VPAT 2.5Rev (INT) as HTML and JSON, HTML report, remediation plan, CSV for Jira, remediation tracker.</dd></div>
-      <div><dt>AI Insights (optional)</dt><dd>Explanations of findings with your own Anthropic or OpenAI key, or GitHub Copilot. Advisory only: they never change a result.</dd></div>
+      <div><dt>Sign-in</dt><dd>Okta, Microsoft Entra ID, Google, Auth0, OneLogin, Ping and your own identity provider, MFA included. VS Code keeps the session in its secret storage; Claude Code keeps it in the local server's memory only.</dd></div>
+      <div><dt>Keyboard and focus</dt><dd>Tab order, keyboard traps, Enter and Space on custom controls compared with a click, Escape, arrow keys in widgets, focus return, focus removed by a script (W3C F55), and focus visibility measured pixel by pixel.</dd></div>
+      <div><dt>Screen-reader evidence</dt><dd>The roles, names and states Chrome gives assistive technology, what a screen reader would announce at each Tab stop, live regions and status messages, and form errors not linked to their field.</dd></div>
+      <div><dt>Views and zoom</dt><dd>Desktop, tablet, mobile at 320 px and landscape, with a reflow check that names the element where sideways scrolling starts. Dark mode, Windows contrast themes and reduced motion. Text zoomed to double size and with WCAG text spacing.</dd></div>
+      <div><dt>Widgets and states</dt><dd>Dialogs, menus, tabs, accordions, comboboxes, sliders and more, found by role and behaviour. Menus, dialogs and disclosure panels are checked again while open. Scripted states reach error messages and later steps; Discover States finds dialogs and menus to add.</dd></div>
+      <div><dt>Page patterns and consistency</dt><dd>Skip links, tooltips, changes of context on focus or input, media without captions or transcripts, flashing animations, dragging, CAPTCHAs at sign-in, and navigation, names and help that change between pages.</dd></div>
+      <div><dt>Markup rules</dt><dd>axe-core, with every rule's accuracy on record. With <code>"aaa": true</code>, also the AAA rules: 7:1 contrast, timed refreshes and links with the same name that go to different places.</dd></div>
+      <div><dt>Evidence for manual criteria</dt><dd>For each page, what a person needs to rate what no check decides: every image with the name a screen reader announces, the heading outline, the regions in reading order and the Tab order.</dd></div>
+      <div><dt>Checklist</dt><dd>WCAG 2.2, Section 508 and EN 301 549 with test steps per criterion and the audit's suggestion. It never suggests “Supports”.</dd></div>
+      <div><dt>Exports</dt><dd>VPAT 2.5Rev (INT) as HTML and JSON, HTML report, shareable one-file report, remediation plan, CSV for Jira, remediation tracker and a comparison of two runs.</dd></div>
+      <div><dt>In your tests and terminal</dt><dd><code>checkA11y(page, label)</code> audits screens inside existing Playwright tests, and <code>a11y-audit audit &lt;url&gt;</code> runs from a terminal. Both come in the npm package <code>@nikodinovicf/a11y-audit</code> and write the same results. See the <a href="https://github.com/nikodinovicf/a11y-audit-docs/blob/main/docs/e2e.md">e2e guide</a>.</dd></div>
+      <div><dt>AI Insights (optional)</dt><dd>Findings grouped into clusters, with root cause, user impact, priority and how to verify a fix. Your Anthropic or OpenAI key or GitHub Copilot in VS Code; in Claude Code, Claude writes them with no key. Advisory only: they never change a result.</dd></div>
     </dl>
   </section>
 

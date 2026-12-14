@@ -158,6 +158,7 @@
       <ul class="bul">
         <li>By default it only loads the pages you list and reads them. It clicks, types or submits nothing.</li>
         <li>Interaction steps that you write run exactly as written, only on the app's own origin. Steps may read only <code>A11Y_*</code> environment variables (for a test password, say), and the first time a config types such values into a site, A11y Audit asks you to confirm that site.</li>
+        <li>If a page shows an <code>A11Y_*</code> value a step typed, such as a test user's email, every report replaces it with <code>[redacted:a11y_env]</code>: the report, the shareable report, the VPAT, the remediation plan, the comparison, the remediation tracker and the checklist page.</li>
         <li>The optional keyboard journey presses Enter and Space on custom controls. While it runs, every request that is not GET, HEAD or OPTIONS is blocked, and so is navigation to other sites. It never activates controls named like delete, remove, send, submit, pay, buy, save, sign out or unsubscribe, links to logout or delete URLs, or anything you list in <code>noActivate</code>. Blocked requests are listed in the results.</li>
         <li>It is still the logged-in user's session. Prefer a staging app and a test account, and turn the journey off for pages where you are unsure.</li>
       </ul>

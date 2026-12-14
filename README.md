@@ -12,12 +12,16 @@ This repository holds the documentation and is the place for feedback. The sourc
 
 ## Documentation
 
+- [Accuracy record: which rules may report a failure, and the evidence](docs/ACCURACY.md)
+- [Benchmarks: precision and recall](docs/BENCHMARKS.md) and [recall per WCAG criterion](docs/benchmarks/recall-by-criterion.md)
+- [Every check beyond axe-core](docs/RULES.md)
 - [A11y Audit in Claude Code](docs/claude-code.md)
 - [AI Insights (advisory)](docs/ai-insights.md)
 - [Remediation Tracker](docs/remediation-coach.md)
 - [Accessibility checks in Playwright e2e tests](docs/e2e.md)
 - [SSO setup](docs/sso-setup.md)
 - [Manual testing](docs/manual-testing.md)
+- [Troubleshooting](docs/troubleshooting.md)
 
 The full feature guide is the extension's README, shown on the Marketplace page.
 

@@ -55,8 +55,10 @@ scoring. It gives the same result as the W3C page for the published reports of A
 Equal Access, Total Validator and axe-core, so the number can be compared with that page. On that page axe-core scores 30, measured on
 2026-12-12. A11y Audit runs axe-core and adds its own rules, so it is consistent on 2 rules more.
 
-A11y Audit is not on the W3C page yet. To be listed, the EARL report is published and an issue is
-opened at `w3c/wcag-act-rules`; W3C then runs the same scoring on it.
+The report of 0.11.1 is published at
+<https://nikodinovicf.github.io/a11y-audit-docs/act/earl.json>, and each release replaces it. A11y Audit
+asked to be listed on 2026-12-13 ([w3c/wcag-act-rules#499](https://github.com/w3c/wcag-act-rules/issues/499)).
+It is not on the W3C page yet; W3C runs the same scoring on the report when it lists a tool.
 
 Earlier, own rules only:
 
