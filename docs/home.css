@@ -179,6 +179,13 @@ thead th { font-family: var(--mono); font-size: 1rem; border-bottom: 3px solid v
 .way h3 { margin: 0 0 1rem; }
 .way .btn { margin-top: auto; align-self: flex-start; }
 .way dl { margin: 0 0 1.5rem; }
+/* Side by side, each row (Install, You work in ...) starts at the same height in both columns. */
+@supports (grid-template-rows: subgrid) {
+  .ways { grid-auto-rows: auto; }
+  .way { display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0; }
+  .way dl { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+  .way .btn { justify-self: start; align-self: end; }
+}
 .way dl > div { border-top: 1px solid var(--line); padding: .75rem 0; }
 .way dt { font-family: var(--mono); font-size: 1rem; font-weight: 700; }
 .way dd { margin: 0; }
